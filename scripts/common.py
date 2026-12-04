@@ -10,7 +10,13 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AUTOS = ROOT / "autos"
 REQUIRED = ["brand", "model", "max_km", "first_registration", "description"]
-OPTIONAL = ["defect", "resale_price_eur", "repair_price_eur", "submitted", "issue"]
+OPTIONAL = ["defect", "resale_price_eur", "repair_price_eur", "submitted", "issue",
+            "language"]
+SOURCE_LANGUAGE = "en"
+LANGUAGES = ["en", "de", "fr", "it"]
+LANGUAGE_NAMES = {"en": "English", "de": "Deutsch", "fr": "Français", "it": "Italiano"}
+# Babel locale used for number and date formatting.
+FORMAT_LOCALES = {"en": "en_GB", "de": "de_DE", "fr": "fr_FR", "it": "it_IT"}
 FIRST_REGISTRATION_MIN_YEAR = 1900
 INTEGER_FIELDS = ["max_km", "resale_price_eur", "repair_price_eur", "issue"]
 

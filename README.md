@@ -48,6 +48,16 @@ python scripts/validate_data.py
 python scripts/build_site.py                              # writes _site/
 ```
 
+Translations (German, French, Italian) are gettext files in `locales/`. After changing
+a text in `scripts/build_site.py`:
+
+```sh
+pybabel extract -F babel.cfg -c TRANSLATORS: --add-location=file --sort-output -w 88 \
+  -o locales/site.pot .
+pybabel update -i locales/site.pot -d locales -D site -w 88
+python scripts/translations.py                            # completeness and errors
+```
+
 The workflow `.github/workflows/pages.yml` validates the data and publishes the site on
 every push to `main`. In the repository settings, set Pages > Source to
 "GitHub Actions".

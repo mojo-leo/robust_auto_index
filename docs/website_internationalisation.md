@@ -1,7 +1,7 @@
 # Website internationalisation (specification)
 
-This document specifies how the website, the issue forms and the automated messages
-are translated. Version 1 supports four languages: English (`en`, source language),
+This document specifies how the website is translated. Version 1 supports four
+languages: English (`en`, source language),
 German (`de`), French (`fr`) and Italian (`it`). It extends
 [website_user_interface.md](website_user_interface.md).
 
@@ -9,10 +9,9 @@ German (`de`), French (`fr`) and Italian (`it`). It extends
 
 Translated in version 1:
 
-- All text of the generated website: titles, introduction, table headers, flags,
-  buttons, footer, and a user-facing page with the privacy and licence rules.
-- The issue form: one form per language.
-- The comments posted by the workflows (privacy check, format check, submission limit).
+- All text of the generated website: subtitle, introduction, table headers, buttons,
+  footer, and the user-facing page with the privacy and licence rules, which also
+  explains the fields of the English form.
 - The controlled vocabulary of components, once it is introduced (see
   [reliability_data_points.md](reliability_data_points.md)).
 
@@ -24,6 +23,20 @@ Not translated:
   identifiers, identical in all languages, including in the YAML block of the forms.
 - Brand and model names.
 - The documents in `docs/`, which are written for maintainers, in English.
+- The issue form and the workflow comments: English only in version 1 (see "Issue
+  forms").
+
+## Decisions
+
+| Question | Decision |
+| --- | --- |
+| Translation files | GNU gettext, one `.po` file per language |
+| Root page | English, with a language switcher; no automatic redirect |
+| Who translates | Claude drafts the German, French and Italian files; the maintainers review them |
+| Issue forms | English only for now |
+| Site name | "Robust Auto Index" in all languages, with a translated subtitle |
+| Word for a report | Erfahrungsbericht, témoignage, testimonianza (English: report) |
+| Rules page | Translated in all four languages |
 
 ## Translation files
 
@@ -48,14 +61,16 @@ locales/
 - Placeholders use Python named format: `{count} reports`, flagged
   `#, python-brace-format`. A translation must keep the same placeholders.
 - Plurals use `msgid_plural` and `msgstr[n]`.
-- Translator comments (`#.`) explain where a string appears and give its maximum
-  length when space is short (table headers, badges).
-- The compiled `.mo` files are built in CI and not committed (`.gitignore`).
+- Translator comments (`# TRANSLATORS:` in the code, `#.` in the `.po` file) explain
+  where a string appears when it is not obvious.
+- No compiled `.mo` files are stored: `scripts/translations.py` compiles the `.po`
+  files in memory when the site is built (`*.mo` is in `.gitignore`).
+- Locations are written per file, without line numbers (`--add-location=file`), and
+  entries are sorted, so that the files only change when the texts change.
 
 Example from `locales/de/LC_MESSAGES/site.po`:
 
 ```po
-#. Column header in the reports table. Short.
 msgctxt "table header"
 msgid "First reg."
 msgstr "Erstzul."
@@ -76,25 +91,37 @@ msgstr[1] "{count} Berichte"
   catalogue per language and renders the site once per language.
 
 ```sh
-pybabel extract -F babel.cfg -c "#." -o locales/site.pot scripts/
-pybabel update -i locales/site.pot -d locales -D site     # after changing strings
-pybabel compile -d locales -D site                        # in CI, before the build
+pybabel extract -F babel.cfg -c TRANSLATORS: --add-location=file --sort-output -w 88 \
+  -o locales/site.pot .
+pybabel update -i locales/site.pot -d locales -D site -w 88   # after changing texts
+python scripts/translations.py                                # completeness, errors
 ```
 
-Translators edit a `.po` file with any text editor, Poedit or a web platform such as
-Weblate (free hosting for libre projects), and open a pull request. A new language is
-added with `pybabel init -l <code>` and an entry in the list of languages in
-`scripts/common.py`.
+A new language is added with `pybabel init -l <code>` and an entry in the list of
+languages in `scripts/common.py`.
+
+## Who translates
+
+1. Claude drafts the German, French and Italian `.po` files from `site.pot`, following
+   the terminology table below, and opens a pull request.
+2. The maintainers review the pull request, language by language, and correct the
+   wording directly in the `.po` files (any text editor or Poedit).
+3. When the English text changes later, `pybabel update` marks the affected entries
+   as `fuzzy`. Claude drafts the new wording, the maintainers review it, and the
+   `fuzzy` flag is removed on approval.
+
+Drafted entries are not marked in the files: a draft only reaches `main` after review.
+A hosted platform such as Weblate can be added later if volunteers want to help.
 
 ## Checks in CI
 
-- `msgfmt --check` (or `pybabel compile --statistics`) on each `.po` file: syntax,
-  placeholders, plural forms. An error fails the build.
-- Completeness: the build prints the share of translated strings per language. A
+- `scripts/build_site.py` reads every `.po` file (a syntax error fails the build) and
+  checks that translations use only the placeholders of the English text, such as
+  `{count}`. A wrong placeholder fails the build.
+- Completeness: the build prints the number of translated messages per language. A
   missing translation does not fail the build; the English text is shown instead.
 - `fuzzy` entries (marked for review after the English text changed) are not used;
   English is shown until a translator confirms them.
-- Generated issue forms (see below) must be up to date with the `.po` files.
 
 ## Website structure
 
@@ -105,7 +132,7 @@ One directory per language, with the same structure and slugs:
 | `/` | English page with a language switcher |
 | `/en/`, `/de/`, `/fr/`, `/it/` | Home page per language |
 | `/<lang>/autos/<brand>/<model>/` | Model pages (when introduced) |
-| `/<lang>/rules/` | Privacy and licence rules for submitters |
+| `/<lang>/rules/` | Privacy and licence rules, and how to fill in the English form |
 | `/reports.json` | Data, language-independent |
 
 - Every page has `<html lang="...">` and `<link rel="alternate" hreflang="...">` to
@@ -126,7 +153,7 @@ unchanged. The values below are Babel's output (checked with Babel 2.x):
 | --- | --- | --- | --- | --- | --- |
 | Mileage | `format_decimal` + " km" | 230,000 km | 230.000 km | 230 000 km | 230.000 km |
 | Price | `format_currency`, locale pattern without decimals | €2,300 | 2.300 € | 2 300 € | 2.300 € |
-| First registration `2012-05` | `format_date(..., "MMMM y")` | May 2012 | Mai 2012 | mai 2012 | maggio 2012 |
+| First registration `2012-05` | `format_date(..., "MMM y")` | May 2012 | Mai 2012 | mai 2012 | mag 2012 |
 | Submission date | `format_date(..., "medium")` | 4 Dec 2026 | 04.12.2026 | 4 déc. 2026 | 4 dic 2026 |
 
 - Prices are whole euros. Babel's default pattern adds decimals (`2.300,00 €`), so the
@@ -150,11 +177,26 @@ translators extend it.
 | licence plate | Kennzeichen | plaque d'immatriculation | targa |
 | VIN | Fahrzeug-Identifizierungsnummer (FIN) | numéro d'identification du véhicule (VIN) | numero di telaio (VIN) |
 | registration certificate | Zulassungsbescheinigung | certificat d'immatriculation (carte grise) | carta di circolazione |
-| report | Bericht | signalement | segnalazione |
+| report (an owner's experience) | Erfahrungsbericht | témoignage | testimonianza |
+| issue (GitHub) | Issue | ticket (issue) | issue |
 
 ## Issue forms
 
-GitHub issue forms have no translation mechanism, so there is one form per language:
+Version 1 keeps one English form, `.github/ISSUE_TEMPLATE/car_report.yml`. The YAML
+field names are English anyway, and one form means one parser and one set of workflow
+messages.
+
+- The "Submit a report" button on every language version of the site links to the
+  English form. Next to it, a translated note says: "The form is in English. You can
+  write the description in your own language."
+- The privacy and licence rules page of each language explains the form fields in that
+  language, so that a reader can fill in the English form.
+- Workflow comments (privacy check, format check, submission limit) stay in English.
+
+### Later: one form per language
+
+If many reports come from non-English speakers, the forms can be translated. GitHub
+issue forms have no translation mechanism, so there would be one form per language:
 
 ```
 .github/ISSUE_TEMPLATE/car_report_en.yml
@@ -179,30 +221,29 @@ GitHub issue forms have no translation mechanism, so there is one form per langu
 - Links to the licence point to the official Creative Commons deed in that language,
   for example `https://creativecommons.org/licenses/by-sa/4.0/deed.de`.
 
-## Workflow comments
-
-The privacy check, format check and submission limit workflows read the `lang-<code>`
-label of the issue and post their comment in that language, falling back to English.
-The messages are in the same catalogue, with `msgctxt "workflow comment"`. Error
-messages of `check_issue.py` (for example "missing required field") are translated the
-same way; field names inside them stay in English because users type them in the YAML
-block.
+With translated forms, the workflows would read the `lang-<code>` label of the issue
+and post their comments in that language, from the same catalogue
+(`msgctxt "workflow comment"`), falling back to English.
 
 ## Data
 
 An optional field records the language of a report:
 
 ```yaml
-  language: de   # optional, ISO 639-1 code, set by issue_to_yaml.py from lang-<code>
+  language: de   # optional, ISO 639-1 code of the description
 ```
 
-The website shows the language next to each description, so that a reader knows what
-to expect, and can later filter reports by language. This field is added to
+With a single English form, the language cannot be taken from the form. The
+maintainer sets it when converting the issue (`issue_to_yaml.py --language de`), or
+leaves it out. With translated forms it would come from the `lang-<code>` label. The
+website shows the language next to each description and can later filter reports by
+language. This field is added to
 [data_specification_yaml_files.md](data_specification_yaml_files.md) when the
-translated forms go live.
+translated website goes live.
 
 ## Out of scope for version 1
 
+- Translated issue forms and workflow comments (see "Later: one form per language").
 - Other languages (Spanish, Dutch, Polish... can be added with `pybabel init`).
 - Translation of user descriptions.
 - Right-to-left scripts.

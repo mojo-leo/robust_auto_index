@@ -19,8 +19,8 @@ in [data_specification_yaml_files.md](data_specification_yaml_files.md).
 - No cookies, no analytics, no third-party scripts or fonts.
 - Works at 360 px width (tables scroll horizontally inside their container) and in
   light and dark mode.
-- English in version 1. Labels are kept in one place in the build script so that
-  German, French and Italian versions can be added later.
+- English, German, French and Italian, see
+  [website_internationalisation.md](website_internationalisation.md).
 - No GitHub usernames on the site. Attribution is the link to the issue.
 
 ## Pages
@@ -32,8 +32,9 @@ in [data_specification_yaml_files.md](data_specification_yaml_files.md).
 | Engine page (later) | `/engines/<engine_code>/` | Reports grouped by engine code across brands, once the field exists |
 | Data download | `/reports.json` | All reports as JSON, with the licence stated in the README |
 
-Version 1 is a single page (`/`) plus `reports.json`. Model pages follow when a model
-has more than about 10 reports.
+Version 1 has a home page and a rules page in each language (`/<lang>/` and
+`/<lang>/rules/`), an English home page at `/`, and `reports.json`. Model pages follow
+when a model has more than about 10 reports.
 
 ## Home page
 

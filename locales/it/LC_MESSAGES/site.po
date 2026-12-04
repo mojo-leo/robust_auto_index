@@ -1,0 +1,287 @@
+# Italian translations for robust_auto_index.
+# Copyright (C) 2026 robust_auto_index contributors
+# This file is distributed under the same license as the robust_auto_index project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: robust_auto_index VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-04 12:03+0100\n"
+"PO-Revision-Date: 2026-12-04 12:03+0100\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: it\n"
+"Language-Team: it <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: scripts/build_site.py
+msgid "All reports"
+msgstr "Tutte le testimonianze"
+
+#: scripts/build_site.py
+msgid "Back to the index"
+msgstr "Torna all'indice"
+
+#: scripts/build_site.py
+msgid "Before you submit"
+msgstr "Prima di inviare"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Brand"
+msgstr "Marca"
+
+#: scripts/build_site.py
+msgid ""
+"By submitting, you release your report under the Creative Commons Attribution-"
+"ShareAlike 4.0 licence (CC BY-SA 4.0). Anyone may copy, adapt and redistribute it, "
+"also commercially, with attribution and under the same licence. This cannot be "
+"withdrawn for copies already shared."
+msgstr ""
+"Inviando la testimonianza, la pubblichi con licenza Creative Commons Attribuzione – "
+"Condividi allo stesso modo 4.0 (CC BY-SA 4.0). Chiunque può copiarla, modificarla e "
+"ridistribuirla, anche a fini commerciali, citando la fonte e con la stessa licenza. "
+"Per le copie già diffuse non è possibile revocarla."
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Car"
+msgstr "Auto"
+
+#: scripts/build_site.py
+msgid ""
+"Car owners report how far their car went and the defect that made them sell or scrap "
+"it."
+msgstr ""
+"I proprietari raccontano fin dove è arrivata la loro auto e quale guasto li ha spinti"
+" a venderla o a rottamarla."
+
+#: scripts/build_site.py
+msgid "Car reliability, reported by owners"
+msgstr "L'affidabilità delle auto, raccontata dai proprietari"
+
+#: scripts/build_site.py
+#, python-brace-format
+msgid ""
+"Data released under {licence} by the robust_auto_index contributors. Source code and "
+"data: {repo}."
+msgstr ""
+"Dati pubblicati con licenza {licence} dai contributori di robust_auto_index. Codice "
+"sorgente e dati: {repo}."
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Defect"
+msgstr "Difetto"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Description"
+msgstr "Descrizione"
+
+#: scripts/build_site.py
+msgid "Download data (JSON)"
+msgstr "Scarica i dati (JSON)"
+
+#: scripts/build_site.py
+msgctxt "rules table"
+msgid "Field"
+msgstr "Campo"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "First reg."
+msgstr "1ª immatr."
+
+#: scripts/build_site.py
+msgid ""
+"Give the first registration as a year or a year and month (for example 2012-05), "
+"never the exact day."
+msgstr ""
+"Indica la prima immatricolazione come anno o come anno e mese (per esempio 2012-05), "
+"mai il giorno esatto."
+
+#: scripts/build_site.py
+msgid "How to fill in the form"
+msgstr "Come compilare il modulo"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Issue"
+msgstr "Issue"
+
+#: scripts/build_site.py
+msgid "Kilometres reached when you sold or stopped using the car. Required."
+msgstr ""
+"Chilometraggio raggiunto quando hai venduto l'auto o hai smesso di usarla. "
+"Obbligatorio."
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Km"
+msgstr "Km"
+
+#: scripts/build_site.py
+msgid "Language"
+msgstr "Lingua"
+
+#: scripts/build_site.py
+msgid "Licence"
+msgstr "Licenza"
+
+#. TRANSLATORS: Explanation of a field of the English issue form.
+#: scripts/build_site.py
+msgid "Manufacturer, as on the registration certificate. Required."
+msgstr "Costruttore, come sulla carta di circolazione. Obbligatorio."
+
+#: scripts/build_site.py
+msgctxt "rules table"
+msgid "Meaning"
+msgstr "Significato"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Median km"
+msgstr "Km mediani"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Model"
+msgstr "Modello"
+
+#: scripts/build_site.py
+msgid "Model name, without engine or trim. Required."
+msgstr "Nome del modello, senza motore né allestimento. Obbligatorio."
+
+#: scripts/build_site.py
+msgid "Models"
+msgstr "Modelli"
+
+#: scripts/build_site.py
+msgid ""
+"Never write your licence plate, your vehicle identification number (VIN), your name, "
+"address, phone number or e-mail address. Do not upload photos of registration "
+"documents. An automated check warns about licence plates and VINs."
+msgstr ""
+"Non scrivere mai la targa, il numero di telaio (VIN), il tuo nome, indirizzo, numero "
+"di telefono o indirizzo e-mail. Non caricare foto della carta di circolazione. Un "
+"controllo automatico segnala targhe e numeri di telaio."
+
+#: scripts/build_site.py
+msgid "Price you got when selling, in euros. Optional."
+msgstr "Prezzo ottenuto alla vendita, in euro. Facoltativo."
+
+#: scripts/build_site.py
+msgid "Quoted or estimated repair cost, in euros. Optional."
+msgstr "Costo di riparazione preventivato o stimato, in euro. Facoltativo."
+
+#: scripts/build_site.py
+msgid "Read the licence summary"
+msgstr "Leggi il riassunto della licenza"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Repair"
+msgstr "Riparazione"
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Reports"
+msgstr "Testimonianze"
+
+#: scripts/build_site.py
+msgid ""
+"Reports are public GitHub issues. Anyone can read them, and the edit history stays "
+"visible."
+msgstr ""
+"Le testimonianze sono issue pubbliche su GitHub. Chiunque può leggerle e anche la "
+"cronologia delle modifiche resta visibile."
+
+#: scripts/build_site.py
+msgid ""
+"Requires a GitHub account. One issue per account per 12 months, with up to 3 cars. "
+"The form is in English: you can write the description in your own language."
+msgstr ""
+"Serve un account GitHub. Una issue per account ogni 12 mesi, con al massimo 3 auto. "
+"Il modulo è in inglese: puoi scrivere la descrizione nella tua lingua."
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Resale"
+msgstr "Rivendita"
+
+#: scripts/build_site.py
+msgid "Rules: privacy and licence"
+msgstr "Regole: privacy e licenza"
+
+#: scripts/build_site.py
+msgid "Short name of the defect that made you sell or scrap the car. Optional."
+msgstr "Nome breve del guasto che ti ha portato a vendere o rottamare l'auto. Facoltativo."
+
+#: scripts/build_site.py
+msgid "Small numbers: read individual reports, not averages."
+msgstr "Numeri piccoli: leggi le singole testimonianze, non le medie."
+
+#: scripts/build_site.py
+msgctxt "table header"
+msgid "Source"
+msgstr "Fonte"
+
+#: scripts/build_site.py
+msgid "Submit a report"
+msgstr "Invia una testimonianza"
+
+#: scripts/build_site.py
+msgid ""
+"The form is in English. In the Cars box, fill in the values after the colons. Field "
+"names stay in English."
+msgstr ""
+"Il modulo è in inglese. Nel riquadro «Cars» compila i valori dopo i due punti. I nomi"
+" dei campi restano in inglese."
+
+#: scripts/build_site.py
+msgid ""
+"To report a second or third car, copy the block that starts with “- brand:” and paste"
+" it below the first one. One issue per GitHub account per 12 months, with up to 3 "
+"cars."
+msgstr ""
+"Per una seconda o terza auto, copia il blocco che inizia con «- brand:» e incollalo "
+"sotto il primo. Una issue per account GitHub ogni 12 mesi, con al massimo 3 auto."
+
+#: scripts/build_site.py
+msgid ""
+"What happened: symptoms, diagnosis, engine, gearbox. You can write in your own "
+"language. Required."
+msgstr ""
+"Cosa è successo: sintomi, diagnosi, motore, cambio. Puoi scrivere nella tua lingua. "
+"Obbligatorio."
+
+#: scripts/build_site.py
+msgid "Year, or year and month, of first registration, for example 2012-05. Required."
+msgstr ""
+"Anno, oppure anno e mese, di prima immatricolazione, per esempio 2012-05. "
+"Obbligatorio."
+
+#: scripts/build_site.py
+msgctxt "link to data file"
+msgid "data"
+msgstr "dati"
+
+#: scripts/build_site.py
+#, python-brace-format
+msgid "{count} model"
+msgid_plural "{count} models"
+msgstr[0] "{count} modello"
+msgstr[1] "{count} modelli"
+
+#: scripts/build_site.py
+#, python-brace-format
+msgid "{count} report"
+msgid_plural "{count} reports"
+msgstr[0] "{count} testimonianza"
+msgstr[1] "{count} testimonianze"
+
