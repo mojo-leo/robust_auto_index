@@ -1,0 +1,10 @@
+- brand: Ford
+  model: Tourneo Connect
+  max_km: 230000
+  defect: Leaking injectors
+  description: >-
+    Sold the car at 230,000 km because the injectors were leaking. The repair would
+    have cost about 3,000 EUR, more than the car was worth. Sold for 2,300 EUR.
+  resale_price_eur: 2300
+  repair_price_eur: 3000
+  submitted: 2026-12-04
