@@ -44,7 +44,7 @@ body:
           first_registration:
           defect:
           description: >-
-            What happened, symptoms, diagnosis. Engine and year of first registration
+            What happened, symptoms, diagnosis. Engine (e.g. 1.6 dCi) and gearbox
             are welcome. No personal data.
           resale_price_eur:
           repair_price_eur:
