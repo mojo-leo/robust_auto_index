@@ -15,8 +15,8 @@ A report exists in several places, and each needs its own removal step:
 | GitHub issue body and comments | Submitter (edit), maintainers (edit, hide, delete) | Only by deleting the issue or comment: edits keep a public edit history |
 | Current YAML file in `autos/` | Maintainers, with a normal commit | Yes for the current version |
 | Git history (older commits) | Maintainers, by rewriting history and force pushing | Only in this repository, not in clones and forks |
-| GitHub cached views and pull request refs | GitHub Support | Yes, after GitHub purges them |
-| Forks and local clones | Their owners | Only if each owner cooperates |
+| Old commits reachable by hash, and pull request refs | GitHub Support, on request | Not guaranteed: Support decides whether the data qualifies (see below) |
+| Forks and local clones | Their owners | Only if each owner cooperates; GitHub does not clean forks |
 | Website (GitHub Pages) | Maintainers, by rebuilding the site | Yes, after the next build |
 | Copies outside GitHub (search engines, Internet Archive, GH Archive, Software Heritage, reusers) | Each operator or reuser | Only on request to each of them |
 
@@ -123,20 +123,30 @@ force pushed to GitHub, because it no longer matches the old one.
    ```
 
    GitHub rejects updates to the read-only `refs/pull/*` refs. These errors are
-   expected; GitHub Support cleans them up in the next step.
+   expected: only GitHub can act on those refs.
 
-5. Contact GitHub Support through their sensitive data removal form. Give the
-   repository, the affected pull requests if any, and the first changed commits that
-   `git filter-repo` printed. GitHub then removes cached views of the old commits
-   and the references from pull requests. Without this step, the old commits stay
-   reachable on GitHub by their hash.
+5. Open a ticket in the [GitHub Support portal](https://support.github.com/) and
+   ask for the old commits to be removed. GitHub's guide asks for:
+
+   - the repository (`mojo-leo/robust_auto_index`);
+   - the number of affected pull requests, counted in the rewritten clone with
+     `grep -c '^refs/pull/.*/head$' .git/filter-repo/changed-refs`;
+   - the "First Changed Commit(s)" printed by `git filter-repo`;
+   - the general type of data and why the commits must be removed.
+
+   Do not put the data itself (the plate, the VIN, the name) in the ticket. GitHub
+   decides whether to help: see
+   [What a force push leaves on GitHub](#what-a-force-push-leaves-on-github).
 6. Delete `expressions.txt` (it contains the data) and the `cleanup` clone.
 7. Ask other maintainers and contributors to delete their old clones and clone the
    repository again. A `git pull` on an old clone would merge the old history back
    in, and a later push would publish the data again.
 8. Check the forks (`gh api repos/mojo-leo/robust_auto_index/forks`). Forks keep the
-   old history. Ask each fork owner to delete the fork or rewrite it. GitHub can
-   help only if the owner does not cooperate and the data falls under its policies.
+   old history. Ask each fork owner to delete the fork or rewrite it, for example
+   with an issue in the fork or a comment that does not repeat the data. GitHub does
+   not give out the contact details of fork owners. This step is also part of the
+   duty to inform under
+   [Article 17(2)](#informing-others-who-copied-the-data-gdpr-article-172).
 9. Re-enable branch protection and check that the website was rebuilt.
 
 ### Costs and limits of a force push
@@ -151,17 +161,85 @@ force pushed to GitHub, because it no longer matches the old one.
 - Several requests can be combined into one rewrite if none of them is urgent.
   A licence plate or VIN is urgent: rewrite at once.
 
-## Copies outside GitHub
+### What a force push leaves on GitHub
 
-Removal from the repository does not reach copies made by others. Contributors who
-want those removed, or maintainers acting for them, can ask:
+A force push changes what the branches point to. It does not delete the old commits
+from GitHub. GitHub's guide
+[Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+says that after a rewrite and force push, the commits with the data may still be
+accessible:
 
-- search engines, through their removal tools for outdated content, or a request to
-  delist under the GDPR;
-- the Internet Archive, through its removal request contact;
-- Software Heritage and GH Archive, through their takedown procedures;
-- reusers of the data. The licence does not oblige them to delete a report, but the
-  GDPR applies to them independently when the data is personal.
+- in any clones or forks of the repository;
+- directly by their commit hashes, in cached views on GitHub;
+- through any pull requests that reference them.
+
+On forks, the guide says that a commit that exists in a fork "will continue to be
+accessible there", and that the repository owner must ask the fork owners to remove
+the data or delete the fork.
+
+GitHub Support is the only way to deal with the cached views and the pull request
+refs, but its help is not guaranteed. The guide is written for secrets such as
+passwords and tokens. It states that Support "won't remove non-sensitive data" and
+helps only where the risk "can't be mitigated by rotating affected credentials". A
+licence plate or a VIN cannot be rotated, but the guide does not say whether Support
+treats it as sensitive. The guide also does not describe what Support does after the
+ticket: it only promises "further guidance on the remaining steps".
+
+Two other GitHub channels exist, and neither is a sure fit:
+
+- The
+  [Private Information Removal Policy](https://docs.github.com/en/site-policy/content-removal-policies/github-private-information-removal-policy)
+  covers information that should have been kept confidential and whose publication
+  poses a security risk, with government identification numbers as an example for
+  individuals. It does not mention names, addresses, plates or VINs. GitHub does not
+  disable forks automatically under this policy: the request must list them. The
+  form is at <https://support.github.com/contact/private-information>.
+- The
+  [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+  gives data subjects a right to erasure of their personal data, requested by e-mail
+  to privacy@github.com. A person whose plate or VIN is in the repository can use it
+  directly.
+
+Conclusion: a force push alone does not erase data from GitHub. The full procedure
+(force push, Support ticket, fork owners contacted) can remove most of it from
+GitHub, but the result depends on GitHub's decision and on the fork owners, and it
+never reaches clones made before the rewrite. Compliance with the GDPR comes from
+handling each request properly and documenting it, not from a promise that
+committed data can always be erased. Keeping personal data out of commits remains
+the only reliable protection.
+
+## Informing others who copied the data (GDPR Article 17(2))
+
+Removing the data from this repository is not the end of the maintainers' duty.
+Article 17(2) of the GDPR applies to a controller that made the data public:
+
+> Where the controller has made the personal data public and is obliged pursuant to
+> paragraph 1 to erase the personal data, the controller, taking account of available
+> technology and the cost of implementation, shall take reasonable steps, including
+> technical measures, to inform controllers which are processing the personal data
+> that the data subject has requested the erasure by such controllers of any links
+> to, or copy or replication of, those personal data.
+
+Publishing reports in a public repository and on a website makes them public, so
+this duty applies when an erasure request concerns personal data. It is a duty to
+inform with reasonable effort, not a duty to succeed. Reasonable steps for this
+project:
+
+- Fork owners: list the forks (step 8 above) and tell each owner, without repeating
+  the data, that an erasure request concerns commits in their fork and which commits
+  or file are affected.
+- Search engines: request removal of outdated content from the cached results, or
+  ask the data subject to request delisting.
+- The Internet Archive: send a removal request for the archived pages of the issue
+  and the website.
+- Software Heritage and GH Archive: use their takedown procedures.
+- Known reusers of the dataset: inform them of the request. The licence does not
+  oblige them to delete a report, but the GDPR applies to them independently when
+  the data is personal.
+
+Record in the request log whom you informed and when. Copies the maintainers do not
+know about, such as private clones, cannot be reached, and Article 17(2) does not
+require it.
 
 ## Keeping a record
 
@@ -181,3 +259,15 @@ Most level 2 removals can be avoided before the merge:
 - Delete and re-create an issue that contained personal data before importing it
   (see
   [Edit history and what maintainers do](privacy_issues.md#edit-history-and-what-maintainers-do)).
+
+## Sources
+
+Checked on 4 December 2026:
+
+- GitHub Docs,
+  [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+- GitHub Docs,
+  [GitHub Private Information Removal Policy](https://docs.github.com/en/site-policy/content-removal-policies/github-private-information-removal-policy).
+- GitHub Docs,
+  [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- GDPR, [Article 17](https://gdpr-info.eu/art-17-gdpr/), right to erasure.
