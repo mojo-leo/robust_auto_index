@@ -12,13 +12,37 @@ from common import (AUTOS, FIRST_REGISTRATION_MIN_YEAR, INTEGER_FIELDS, REQUIRED
                     load_file, model_files, slugify)
 
 
-def check_first_registration(value):
-    """Check the first registration: a year or a year and month, never a full date.
+def registration_year(value):
+    """Return the year of a first registration value, or None if it is invalid.
 
     Parameters
     ----------
     value : int or str or datetime.date
-        Value of the first_registration field.
+        2017, "2017-05" or a date 2017-05-23.
+
+    Returns
+    -------
+    int or None
+        The year.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, datetime.date):
+        return value.year
+    if isinstance(value, str) and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", value):
+        return int(value[:4])
+    return None
+
+
+def check_first_registration(value):
+    """Check the first registration: a year, or a date in year-month-day order.
+
+    Parameters
+    ----------
+    value : int or str or datetime.date
+        Value of the date_first_registration field. YAML reads 2017-05-23 as a date.
 
     Returns
     -------
@@ -27,23 +51,20 @@ def check_first_registration(value):
 
     Example
     -------
-    >>> check_first_registration("2018-05") is None
+    >>> check_first_registration(2017) is None
+    True
+    >>> error = check_first_registration("23.05.2017")
+    >>> error.startswith("'date_first_registration' must")
     True
     """
-    this_year = datetime.date.today().year
-    full_date = r"\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./]\d{1,2}[./]\d{4}"
-    if isinstance(value, datetime.date) or (
-            isinstance(value, str) and re.fullmatch(full_date, value.strip())):
-        return ("'first_registration' must be a year (2018) or year and month "
-                "(2018-05), not an exact date: the day can identify a car")
-    if isinstance(value, int) and not isinstance(value, bool):
-        year = value
-    elif isinstance(value, str) and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", value):
-        year = int(value[:4])
-    else:
-        return f"'first_registration' must be YYYY or YYYY-MM, got {value!r}"
-    if not FIRST_REGISTRATION_MIN_YEAR <= year <= this_year:
-        return f"'first_registration' year out of range: {year}"
+    year = registration_year(value)
+    if year is None:
+        return ("'date_first_registration' must be a year (2017) or a date in "
+                f"year-month-day order (2017-05-23), got {value!r}")
+    if not FIRST_REGISTRATION_MIN_YEAR <= year <= datetime.date.today().year:
+        return f"'date_first_registration' year out of range: {year}"
+    if isinstance(value, datetime.date) and value > datetime.date.today():
+        return f"'date_first_registration' is in the future: {value}"
     return None
 
 
@@ -67,10 +88,18 @@ def check_entry(entry, brand_dir, model_dir):
     if not isinstance(entry, dict):
         return ["entry is not a mapping"]
     errors = [f"missing required field '{k}'" for k in REQUIRED if k not in entry]
-    if "first_registration" in entry:
-        error = check_first_registration(entry["first_registration"])
+    if "date_first_registration" in entry:
+        error = check_first_registration(entry["date_first_registration"])
         if error:
             errors.append(error)
+    sold = entry.get("date_sold")
+    if isinstance(sold, int) and not isinstance(sold, bool):
+        if not FIRST_REGISTRATION_MIN_YEAR <= sold <= datetime.date.today().year:
+            errors.append(f"'date_sold' out of range: {sold}")
+        first = registration_year(entry.get("date_first_registration"))
+        if first is not None and sold < first:
+            errors.append(f"'date_sold' ({sold}) is before the first registration "
+                          f"({first})")
     language = entry.get("language")
     if language is not None and not (isinstance(language, str)
                                      and re.fullmatch(r"[a-z]{2}", language)):
