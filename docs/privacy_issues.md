@@ -72,6 +72,154 @@ purchase or repair can also single out a person. Because GitHub issues are publi
 and the data is released under an irrevocable open licence, the safest approach is
 to never collect such data in the first place.
 
+#### Risks of collecting used-car data in a public git repository
+
+A git repository combined with public issues is a poor place to hold anything that
+may later have to be deleted. The risks fall on contributors, on third parties named
+in a report, and on the maintainers.
+
+Permanence and copies:
+
+- Git history keeps every committed version. Removing a line from the YAML file in a
+  new commit does not remove it from earlier commits. Real removal needs a history
+  rewrite (for example with `git filter-repo`) and a force push, and even then
+  existing clones and forks keep the old data.
+- Issues are copied outside GitHub soon after they are posted: search engine
+  caches, the Internet Archive, GH Archive (which records public GitHub events,
+  including issue bodies), Software Heritage (which archives public repositories),
+  and datasets scraped for machine learning. Deleting the issue does not reach
+  these copies.
+- The issue edit history stays visible until the issue is deleted (see
+  [Edit history and what maintainers do](#edit-history-and-what-maintainers-do)).
+
+Linking a report to a person:
+
+- The GitHub username is public, and many users have their real name, employer,
+  town or personal website on their profile. A report then tells the world which
+  car this person owned, when they sold it, for how much, and which defect it had.
+- Fields that look harmless (model, colour, region, first registration, mileage,
+  year sold) can single out a car when combined (see
+  [Re-identification from combined fields](#re-identification-from-combined-fields)).
+- The buyer of the car may recognise it. A report such as "sold because the
+  injectors leaked" can contradict what the seller told the buyer. In many
+  countries a seller who hides a known defect can be liable even for a private sale
+  "as is" (for example arglistiges Verschweigen in Germany, vice caché in France).
+  The public report then becomes evidence against the contributor. Contributors
+  should only report what they also disclosed at the sale, or keep the description
+  general enough that the car cannot be recognised.
+
+Third parties:
+
+- Descriptions often name a dealer, a garage or a mechanic, sometimes with
+  accusations ("the garage in X cheated me"). This is personal data when a person
+  can be identified, and it can lead to defamation or unfair competition claims. In
+  Germany such claims often arrive as a formal warning letter (Abmahnung) with costs.
+  Maintainers should remove the names of businesses and people from descriptions
+  before merging, and keep statements about facts that can be verified.
+- Statements about manufacturers are usually protected as opinion or as true facts,
+  but an index that ranks models can attract objections. The method and its limits
+  must be documented on the website.
+
+Maintainers' obligations:
+
+- Whoever decides to collect and publish the reports is, for any personal data in
+  them, a controller under the GDPR (Article 4(7)). Publishing to an unlimited
+  audience on the internet is not covered by the household exemption (Court of
+  Justice of the EU, Lindqvist, C-101/01). Controllers must have a legal basis,
+  inform data subjects (Article 13), and honour erasure requests (Article 17).
+- An erasure request can be met in the current YAML file and on the website, but
+  not in old commits, forks and copies, unless the history is rewritten. This is the
+  main reason to keep personal data out of the repository rather than to remove it
+  afterwards.
+- GitHub is the hosting provider of the issues, and GitHub's own terms and its
+  sensitive data removal process apply to them. The maintainers are responsible for
+  what they copy into the YAML file and the website.
+
+Data quality and abuse:
+
+- Reports are anonymous in practice and cannot be verified. Fake reports, reports
+  written by dealers or by fans of a brand, and coordinated campaigns can bias the
+  index. The rate limit of one issue per account per 12 months reduces this, but
+  new accounts are free.
+- Spam and links to unrelated sites are common in public issue trackers.
+- The licence allows commercial reuse. Dealers, data brokers and price comparison
+  sites may use the data, and the project cannot prevent it.
+
+#### Is the licence checkbox enough?
+
+For the licence, mostly yes. For privacy, no. The two questions are separate.
+
+Licence. A copyright licence needs no signature, and CC licences are routinely
+granted by a statement or a click. A required checkbox, ticked by the author, on a
+form that states the licence and links to it, is a clear expression of intent and is
+better than relying on GitHub's terms alone (GitHub's Terms of Service, section D.6,
+apply the repository licence to contributions, but this repository has separate
+licences for code and data, and an issue is not obviously a contribution to a
+directory). Weak points:
+
+- The submitter can only license text they wrote. Text copied from a forum or a
+  workshop report is not covered (see
+  [What the checkbox means](#what-the-checkbox-means)).
+- Blank issues are enabled in `.github/ISSUE_TEMPLATE/config.yml`, and issues can be
+  created through the API. Such issues do not carry the checkbox. Maintainers
+  should only import reports created from the form with both boxes ticked.
+- The issue body, including the ticked boxes, can be edited after submission, and
+  comments by other users are not covered by the submitter's checkbox. Maintainers
+  should import only the issue body, and the import commit records which version was
+  used.
+- A minor may lack the capacity to grant a licence in some jurisdictions. GitHub
+  requires users to be at least 13, so minors can submit.
+- Contributors may not grasp what "irrevocable" means in practice. The form and this
+  page state it explicitly.
+
+Privacy. The checkbox cannot serve as GDPR consent, for three reasons:
+
+- Consent under the GDPR must be revocable at any time (Article 7(3)). A licence
+  that cannot be withdrawn cannot carry consent that must be withdrawable.
+- CC BY-SA 4.0 itself says that it does not license privacy, publicity or other
+  personality rights (section 2(b)(1)). The licence covers the text, not the
+  personal data inside it.
+- The submitter cannot consent for others: a co-owner, a family member, the buyer,
+  or a mechanic named in the description.
+
+The second checkbox ("My report contains no licence plate, no VIN and no personal
+data") is a self-declaration. It reminds the submitter of the rules and shows that
+the project took care, but it does not make a report compliant. The sound approach
+is data minimisation: design the form so that it does not ask for personal data,
+check every report automatically and manually, remove what slips through, and treat
+the GitHub username, which GitHub publishes anyway, as the only personal data that
+the project keeps. A deletion request is honoured whatever the licence says.
+
+### What to expect: experience from car forums
+
+Car forums and public issue trackers have years of experience with user-submitted
+reports. The estimates below are rough guesses drawn from that experience, not
+measurements, and are given per 100 reports to help maintainers plan the review
+workload.
+
+| What happens | Rough frequency | Consequence | Mitigation |
+| --- | --- | --- | --- |
+| Photo with a readable licence plate, often from a parking lot or a workshop | Several per 100 reports with photos | Owner identifiable | Ask for edit, delete and re-create the issue if needed |
+| Photo or scan of the registration document, to answer "which engine do I have?" | 1 to 3 per 100 | Plate, VIN, name and address exposed | Delete the issue at once |
+| VIN typed in the text, to "prove" the model or year | 1 to 5 per 100 | Car traceable | Automated check, delete and re-create |
+| Signature with name and town, or a phone number for "questions" | 1 to 5 per 100 | Personal data | Automated check for phone and e-mail, manual review for names |
+| Dealer or garage named with accusations | 5 to 15 per 100 | Defamation risk, removal requests | Redact names before merging |
+| Text copied from a forum, a test report or a recall notice | A few per 100 | Copyright problem | Ask for an own summary, link to the source instead |
+| Unusual formats (230.000 km, 230k, 05/12, model years instead of registration) | 10 to 30 per 100 | Format check fails | Format check comment, maintainer fixes obvious cases |
+| Off-topic comments, brand arguments, advice threads under a report | Common on popular models | Noise, personal data in comments | Lock the issue after import |
+| Request to delete the report, often after a dispute or a change of mind | 1 to 2 per 100 per year | Removal work, data remains in history | Removal process above |
+| Account deleted later, issue shows "ghost" as author | A few per 100 over the years | Attribution lost | Credit "robust_auto_index contributors" |
+| Fake or promotional reports, spam with links | Rare at first, rising with visibility | Biased index | Rate limit, review, outlier checks |
+
+Forum operators report that most privacy incidents are not malicious. People post
+the plate or the registration document because they want help, and they forget that
+the post is public and permanent. People also remove data much less often than they
+post it: a forum thread with a visible plate usually stays online for years. For this
+project, the most likely problems are therefore a steady trickle of photos and
+documents with personal data, and descriptions that name dealers or garages, rather
+than deliberate abuse. Both need a human to look at every report before it is merged,
+and the review effort grows with the number of reports.
+
 ### What you must not submit
 
 | Data | Why |
@@ -105,7 +253,10 @@ Fields that are harmless alone can identify a car when combined. A rare model, a
 unusual colour, a small town and an exact date can point to one vehicle that
 neighbours or a garage can recognise. Recommendations:
 
-- Give the year of purchase or first registration, not the exact date.
+- The first registration and the sale may be exact dates (`2017-05-23`). If your
+  model is rare, give only the years: an exact date and a rare model can single out
+  one car. An exact sale date also helps the buyer recognise the car, so give only
+  the year of the sale unless the exact date matters for the report.
 - Give a region or country, not the town.
 - Round the mileage to the nearest 1,000 km if you wish. Exact odometer values
   are acceptable on their own, but not together with an exact date.
@@ -133,7 +284,8 @@ open an issue or contact the maintainers, and mention the issue number. Maintain
 remove the entry from the YAML file and the site. Removal does not affect copies
 already redistributed under the licence (see irrevocability above). A request to
 erase personal data under the GDPR is handled separately and does not depend on the
-licence.
+licence. The steps, including when the git history is rewritten, are described in
+[Removal requests](removal_requests.md).
 
 ## Engine type details
 
@@ -160,13 +312,12 @@ Italian carta di circolazione.
 | Gearbox type | 6-speed manual, DSG | Not on the document | Safe | Type-level |
 | Type-approval number | e2*2007/46*0123 | K | Safe | Identifies the type, not the car |
 | HSN / TSN key numbers | 3004 / BEJ | 2.1 / 2.2 | Safe | Identify the model variant, shared by thousands |
-| First registration | 2019 or 2019-05 | B | Safe in coarse form | Required field `first_registration`: year or year+month; an exact day is refused by the checks |
+| First registration | 2019 or 2019-05-12 | B | Safe; year safest | Required field `date_first_registration`: a year or a date in year-month-day order. A year is enough for rare models |
 | Mileage | 120000 or about 120,000 | Odometer | Safe in coarse form | Fine alone; exact km plus exact date can single out a car |
 | Colour | Blue | Field R (not present on every document) | Safe in coarse form | Fine alone; not together with rare options and a place |
 | Optional equipment | Towbar | Order confirmation | Safe in coarse form | Fine alone; a rare combination can identify |
 | VIN / FIN | 17 characters | E | Not allowed | Unique to one car |
 | Licence plate | see the check below | A | Not allowed | Identifies the owner |
-| Exact first-registration date | 12.05.2019 | B | Not allowed | Combined with a model, it narrows to a handful of cars |
 | Owner name and address | n/a | C.1 | Not allowed | Personal data |
 
 ### Conclusion

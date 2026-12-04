@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: robust_auto_index VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 12:03+0100\n"
+"POT-Creation-Date: 2026-12-04 12:40+0100\n"
 "PO-Revision-Date: 2026-12-04 12:03+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -97,14 +97,6 @@ msgstr "Champ"
 msgctxt "table header"
 msgid "First reg."
 msgstr "1re immat."
-
-#: scripts/build_site.py
-msgid ""
-"Give the first registration as a year or a year and month (for example 2012-05), "
-"never the exact day."
-msgstr ""
-"Indiquez la première mise en circulation sous forme d'année ou d'année et mois (par "
-"exemple 2012-05), jamais le jour exact."
 
 #: scripts/build_site.py
 msgid "How to fill in the form"
@@ -233,6 +225,11 @@ msgstr "Petits effectifs : lisez les témoignages un par un, pas des moyennes.
 
 #: scripts/build_site.py
 msgctxt "table header"
+msgid "Sold"
+msgstr "Vendue"
+
+#: scripts/build_site.py
+msgctxt "table header"
 msgid "Source"
 msgstr "Source"
 
@@ -267,10 +264,28 @@ msgstr ""
 "écrire dans votre langue. Obligatoire."
 
 #: scripts/build_site.py
-msgid "Year, or year and month, of first registration, for example 2012-05. Required."
+msgid ""
+"Write dates in year-month-day order, for example 2017-05-23, to avoid confusion "
+"between European and American date formats."
 msgstr ""
-"Année, ou année et mois, de première mise en circulation, par exemple 2012-05. "
-"Obligatoire."
+"Écrivez les dates dans l'ordre année-mois-jour, par exemple 2017-05-23, pour éviter "
+"toute confusion entre les formats de date européen et américain."
+
+#: scripts/build_site.py
+msgid ""
+"Year in which you sold or scrapped the car (2026) or full date in year-month-day "
+"order (2026-03-14). Required."
+msgstr ""
+"Année de vente ou de mise à la casse de la voiture (2026) ou date complète dans "
+"l'ordre année-mois-jour (2026-03-14). Obligatoire."
+
+#: scripts/build_site.py
+msgid ""
+"Year of first registration (2017) or full date in year-month-day order (2017-05-23). "
+"Required."
+msgstr ""
+"Année de première mise en circulation (2017) ou date complète dans l'ordre année-"
+"mois-jour (2017-05-23). Obligatoire."
 
 #: scripts/build_site.py
 msgctxt "link to data file"
@@ -290,4 +305,3 @@ msgid "{count} report"
 msgid_plural "{count} reports"
 msgstr[0] "{count} témoignage"
 msgstr[1] "{count} témoignages"
-

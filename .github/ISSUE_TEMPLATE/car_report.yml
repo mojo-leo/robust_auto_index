@@ -19,29 +19,36 @@ body:
     id: cars
     attributes:
       label: Cars
-      description: >-
+      description: |-
         Fill in the fields after the colons. Required: brand, model, max_km (km
-        reached), first_registration (year, or year-month such as 2012-05, not the
-        day) and description. Optional: defect and the two prices; delete those lines
-        if unknown. To report a second or third car, copy the block that starts with
-        "- brand:" and paste it below (maximum 3 cars). Fields are described in the
+        reached), date_first_registration, date_sold and description. Write each
+        date as a year (2017) or as a date in year-month-day order (2017-05-23), to
+        avoid confusion between European and American formats.
+        Optional: defect and the two prices; delete those lines if unknown. To report
+        a second or third car, copy the block that starts with "- brand:" and paste it
+        below (maximum 3 cars). Fields are described in the
         [data specification](https://github.com/mojo-leo/robust_auto_index/blob/main/docs/data_specification_yaml_files.md).
+
+        Example:
+
+        ```yaml
+        - brand: Ford
+          model: Tourneo Connect
+          max_km: 230000
+          date_first_registration: 2017
+          date_sold: 2026
+          defect: Leaking injectors
+          description: Sold because the injectors leaked. Repair quoted at 3,000 EUR.
+          resale_price_eur: 2300
+          repair_price_eur: 3000
+        ```
       render: yaml
       value: |
-        # Example (lines starting with # are ignored):
-        # - brand: Ford
-        #   model: Tourneo Connect
-        #   max_km: 230000
-        #   first_registration: 2012-05
-        #   defect: Leaking injectors
-        #   description: Sold because the injectors leaked. Repair quoted at 3,000 EUR.
-        #   resale_price_eur: 2300
-        #   repair_price_eur: 3000
-
         - brand:
           model:
           max_km:
-          first_registration:
+          date_first_registration:
+          date_sold:
           defect:
           description: >-
             What happened, symptoms, diagnosis. Engine (e.g. 1.6 dCi) and gearbox

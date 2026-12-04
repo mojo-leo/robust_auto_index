@@ -56,7 +56,8 @@ made in a separate commit.
 | `brand` | string | yes | Display name. After slugging, it MUST equal the brand directory. | `Ford` |
 | `model` | string | yes | Display name. After slugging, it MUST equal the model directory. | `Tourneo Connect` |
 | `max_km` | integer | yes | Odometer reading when the owner stopped using or sold the car. 0 < value < 2,000,000. | `230000` |
-| `first_registration` | integer or string | yes | Year (`YYYY`) or year and month (`YYYY-MM`) of first registration. Never the exact day, which can identify a car (see [privacy_issues.md](privacy_issues.md)). Year between 1900 and the current year. | `2012-05` |
+| `date_first_registration` | integer or date | yes | Year (`YYYY`) or date in year-month-day order (`YYYY-MM-DD`) of first registration. See [Date fields](#date-fields). | `2017` or `2017-05-23` |
+| `date_sold` | integer or date | yes | Year (`YYYY`) or date in year-month-day order (`YYYY-MM-DD`) on which the owner sold or scrapped the car. See [Date fields](#date-fields). | `2026` or `2026-03-14` |
 | `description` | string | yes | Free-form text, may span several lines. Not empty. No personal data. | see example |
 | `defect` | string | no | Short name of the defect that made the owner sell or scrap the car. Omit it when the car had no such defect. Not empty when present. | `Leaking injectors` |
 | `resale_price_eur` | integer | no | Price obtained when selling, in EUR. Value >= 0. | `2300` |
@@ -68,8 +69,6 @@ made in a separate commit.
 Notes:
 
 - Numbers are written without thousands separators, units or quotes.
-- `first_registration` is written unquoted: `2012` or `2012-05`. In the issue form,
-  `05.2012` and `5/2012` are also accepted and converted to `2012-05`.
 - A report without `defect` is valid: it says that the car reached `max_km` without a
   defect that ended ownership. This matters for a reliability index (see
   [reliability_data_points.md](reliability_data_points.md)).
@@ -78,6 +77,27 @@ Notes:
 - Omit an optional field when the value is unknown. Do not write `null`, `0` or `n/a`.
 - For a `description` longer than one line, use the folded block style (`>-`) or the
   literal block style (`|-`, keeps line breaks; used by `issue_to_yaml.py`).
+
+### Date fields
+
+Fields whose name starts with `date_` (`date_first_registration`, `date_sold`) accept
+the same values:
+
+| Written as | Meaning | Example |
+| --- | --- | --- |
+| `YYYY` | Year only, recommended when the exact date is not needed | `2017` |
+| `YYYY-MM-DD` | Exact date | `2017-05-23` |
+| `YYYY-MM` | Year and month | `2017-05` |
+
+- Dates are written in year-month-day order (ISO 8601), unquoted: `2017-05-23`. This
+  avoids the confusion between European (`23.05.2017`) and American (`05/23/2017`)
+  formats, which are refused. In the issue form, `20170523` is also accepted and
+  converted to `2017-05-23`.
+- The year is between 1900 and the current year, and a date is not in the future.
+- `date_sold` is not before `date_first_registration`. A year covers the whole year,
+  so `date_first_registration: 2017-05-23` with `date_sold: 2017` is valid.
+- A year is enough for most analyses, and it is safer: exact dates help to
+  re-identify a car (see [privacy_issues.md](privacy_issues.md)).
 
 ## Example file
 
@@ -89,7 +109,8 @@ MUST NOT be committed to `autos/`.
 - brand: Ford
   model: Tourneo Connect
   max_km: 230000
-  first_registration: 2017
+  date_first_registration: 2017
+  date_sold: 2026
   defect: Leaking injectors
   description: >-
     Sold the car because the injectors were leaking. The repair was quoted at
@@ -103,7 +124,8 @@ MUST NOT be committed to `autos/`.
 - brand: Ford
   model: Tourneo Connect
   max_km: 145000
-  first_registration: 2016
+  date_first_registration: 2016-03-14
+  date_sold: 2025
   defect: Worn dual-mass flywheel
   description: >-
     Clutch judder and noise at idle. The garage said the flywheel had to be replaced.
@@ -116,7 +138,8 @@ MUST NOT be committed to `autos/`.
 ## Mapping from the issue form
 
 The form `.github/ISSUE_TEMPLATE/car_report.yml` has one text box, "Cars", pre-filled
-with an empty YAML entry with the fields of this specification and a commented example.
+with an empty YAML entry with the fields of this specification. An example is shown in
+the description above the text box.
 The submitter fills in the values and may copy the block to report up to 3 cars in one
 issue. Two checkboxes (CC BY-SA 4.0, no personal data) must be ticked.
 
@@ -134,7 +157,8 @@ workflow `issue_format_check.yml` comments and adds the label `needs-fix` when t
 issue cannot be converted. `scripts/issue_to_yaml.py` then converts the cars and
 appends each one to its model file, creating the directory and file if the model is
 new. Running it again after an edit appends only the new cars: a car with the same
-`issue`, `brand`, `model`, `max_km`, `first_registration` and `defect` is skipped.
+`issue`, `brand`, `model`, `max_km`, `date_first_registration`, `date_sold` and `defect`
+is skipped.
 The maintainer reviews the result and the warnings of `privacy_check.py` before
 committing.
 
@@ -147,8 +171,9 @@ committing.
 - a field has the wrong type (for example `max_km: "230 000"` or a float);
 - `max_km` is not in the range 0 < value < 2,000,000;
 - a price is negative or not an integer;
-- `first_registration` is not `YYYY` or `YYYY-MM`, is an exact date, or its year is
-  before 1900 or in the future;
+- a date field is not a year or a date in year-month-day order, its year is before
+  1900 or in the future, or the date is in the future;
+- `date_sold` is before `date_first_registration`;
 - `language` is not two lowercase letters;
 - `submitted` is not a valid ISO date;
 - `brand` or `model` does not match the directory after slugging;

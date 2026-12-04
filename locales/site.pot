@@ -1,14 +1,14 @@
-# Translations template for robust_auto_index.
-# Copyright (C) 2026 robust_auto_index contributors
-# This file is distributed under the same license as the robust_auto_index project.
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: robust_auto_index VERSION\n"
+"Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 12:03+0100\n"
+"POT-Creation-Date: 2026-12-04 12:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -86,12 +86,6 @@ msgstr ""
 #: scripts/build_site.py
 msgctxt "table header"
 msgid "First reg."
-msgstr ""
-
-#: scripts/build_site.py
-msgid ""
-"Give the first registration as a year or a year and month (for example 2012-05), "
-"never the exact day."
 msgstr ""
 
 #: scripts/build_site.py
@@ -208,6 +202,11 @@ msgstr ""
 
 #: scripts/build_site.py
 msgctxt "table header"
+msgid "Sold"
+msgstr ""
+
+#: scripts/build_site.py
+msgctxt "table header"
 msgid "Source"
 msgstr ""
 
@@ -235,7 +234,21 @@ msgid ""
 msgstr ""
 
 #: scripts/build_site.py
-msgid "Year, or year and month, of first registration, for example 2012-05. Required."
+msgid ""
+"Write dates in year-month-day order, for example 2017-05-23, to avoid confusion "
+"between European and American date formats."
+msgstr ""
+
+#: scripts/build_site.py
+msgid ""
+"Year in which you sold or scrapped the car (2026) or full date in year-month-day "
+"order (2026-03-14). Required."
+msgstr ""
+
+#: scripts/build_site.py
+msgid ""
+"Year of first registration (2017) or full date in year-month-day order (2017-05-23). "
+"Required."
 msgstr ""
 
 #: scripts/build_site.py

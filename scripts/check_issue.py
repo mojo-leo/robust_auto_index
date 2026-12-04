@@ -7,18 +7,19 @@ Usage:
 Prints one line per problem. Exit code 1 if the issue cannot be converted to data.
 """
 
+import datetime
 import os
 import re
 import sys
 
 import yaml
 
-from common import slugify
+from common import DATE_FIELDS, slugify
 from validate_data import check_entry
 
 MAX_CARS = 3
-FIELDS = ["brand", "model", "max_km", "first_registration", "defect", "description",
-          "resale_price_eur", "repair_price_eur"]
+FIELDS = ["brand", "model", "max_km", "date_first_registration", "date_sold", "defect",
+          "description", "resale_price_eur", "repair_price_eur"]
 NUMBERS = ["max_km", "resale_price_eur", "repair_price_eur"]
 TEMPLATE_DESCRIPTION = "What happened, symptoms, diagnosis."
 
@@ -75,34 +76,47 @@ def to_int(value):
     return None
 
 
-def to_first_registration(value):
-    """Normalise a first registration written by a person to YYYY or YYYY-MM.
+def to_date(value):
+    """Normalise a date field (first registration, sale) written by a person.
+
+    Accepted: a year (2017), a date in year-month-day order (2017-05-23 or
+    20170523) and a year and month (2017-05). Day-month-year and month/day/year
+    dates are ambiguous between European and American formats and are left as text,
+    so that the validation asks for year-month-day order.
 
     Parameters
     ----------
-    value : int, str or datetime.date
-        Raw value, for example 2018, "2018-05", "05/2018" or "05.2018".
+    value : str
+        Raw value as text.
 
     Returns
     -------
     int, str or datetime.date
-        2018, "2018-05", or the value unchanged when it cannot be normalised (the
-        validation then reports it).
+        2017, "2017-05", a date, or the text unchanged when it cannot be read.
 
     Example
     -------
-    >>> to_first_registration("05.2018")
-    '2018-05'
+    >>> to_date("20170523")
+    datetime.date(2017, 5, 23)
+    >>> to_date("23.05.2017")
+    '23.05.2017'
     """
-    if isinstance(value, str):
-        text = value.strip()
-        match = re.fullmatch(r"(\d{1,2})\s*[./-]\s*(\d{4})", text)
-        if match:
-            return f"{match.group(2)}-{int(match.group(1)):02d}"
-        if re.fullmatch(r"\d{4}", text):
-            return int(text)
-        return text
-    return value
+    if not isinstance(value, str):
+        return value
+    text = value.strip()
+    if re.fullmatch(r"\d{4}", text):
+        return int(text)
+    match = (re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", text)
+             or re.fullmatch(r"(\d{4})(\d{2})(\d{2})", text))
+    if match:
+        try:
+            return datetime.date(*(int(g) for g in match.groups()))
+        except ValueError:
+            return text
+    match = re.fullmatch(r"(\d{4})-(\d{1,2})", text)
+    if match and 1 <= int(match.group(2)) <= 12:
+        return f"{match.group(1)}-{int(match.group(2)):02d}"
+    return text
 
 
 def parse_cars(body):
@@ -159,8 +173,8 @@ def parse_cars(body):
                     problems.append(f"Car {i}: '{key}' must be a number, got {value!r}.")
                     continue
                 value = number
-            elif key == "first_registration":
-                value = to_first_registration(value)
+            elif key in DATE_FIELDS:
+                value = to_date(value)
             elif isinstance(value, str):
                 value = value.strip()
             else:

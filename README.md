@@ -23,8 +23,8 @@ Issues are public. Never write your licence plate, VIN, name or contact details.
 automated check warns about licence plates and VINs. See
 [docs/privacy_issues.md](docs/privacy_issues.md).
 
-Example: a Ford Tourneo Connect sold at 230,000 km for 2,300 EUR because of leaking
-injectors that would have cost 3,000 EUR to repair:
+Example: a Ford Tourneo Connect (first registered in 2017) sold in 2026 at 230,000 km
+for 2,300 EUR because of leaking injectors that would have cost 3,000 EUR to repair:
 [autos/ford/tourneo_connect/ford_tourneo_connect.yaml](autos/ford/tourneo_connect/ford_tourneo_connect.yaml).
 
 ## Documentation
@@ -32,6 +32,7 @@ injectors that would have cost 3,000 EUR to repair:
 - [Data specification (YAML files)](docs/data_specification_yaml_files.md)
 - [Directory structure](docs/directory_structure.md)
 - [Licence and privacy](docs/privacy_issues.md)
+- [Removal requests](docs/removal_requests.md)
 - [Data points for a reliability index (proposal)](docs/reliability_data_points.md)
 - [Website user interface](docs/website_user_interface.md)
 - [Website internationalisation](docs/website_internationalisation.md)

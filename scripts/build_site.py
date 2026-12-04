@@ -33,8 +33,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "mojo-leo/robust_auto_index")
 REPO_URL = f"https://github.com/{REPO}"
 FORM_URL = f"{REPO_URL}/issues/new?template=car_report.yml"
 SITE_NAME = "Robust Auto Index"
-FIELDS = ["brand", "model", "max_km", "first_registration", "description", "defect",
-          "resale_price_eur", "repair_price_eur"]
+FIELDS = ["brand", "model", "max_km", "date_first_registration", "date_sold",
+          "description", "defect", "resale_price_eur", "repair_price_eur"]
 
 CSS = """
 :root { --bg:#fbfaf8; --fg:#1f2328; --muted:#5f6670; --line:#dcd9d3; --accent:#1d5fa8; }
@@ -94,8 +94,11 @@ class Page:
         return format_currency(value, "EUR", format=self.currency_pattern,
                                locale=self.locale, currency_digits=False)
 
-    def registration(self, value):
-        """Format a first registration (2012 or "2012-05") for display."""
+    def date(self, value):
+        """Format a date field (2012, "2012-05" or "2012-05-23")."""
+        if isinstance(value, str) and len(value) == 10:
+            day = datetime.date.fromisoformat(value)
+            return format_date(day, "medium", locale=self.locale)
         if isinstance(value, str) and len(value) == 7:
             month = datetime.date(int(value[:4]), int(value[5:]), 1)
             return format_date(month, "MMM y", locale=self.locale)
@@ -201,7 +204,8 @@ def render_home(page, reports, base):
                     if r.get("language") else "")
         report_rows.append(
             f"<tr><td>{e(r['brand'])} {e(r['model'])}</td>"
-            f"<td class=num>{e(page.registration(r['first_registration']))}</td>"
+            f"<td class=num>{e(page.date(r['date_first_registration']))}</td>"
+            f"<td class=num>{e(page.date(r['date_sold']))}</td>"
             f"<td class=num>{page.km(r['max_km'])}</td>"
             f"<td>{e(r.get('defect', '–'))}</td>"
             f"<td class=num>{page.eur(r.get('repair_price_eur'))}</td>"
@@ -237,7 +241,7 @@ def render_home(page, reports, base):
 <tbody>{''.join(model_rows)}</tbody></table></div>
 <h2>{e(_("All reports"))}</h2>
 <div class="table-wrap"><table><thead><tr>
-<th>{e(pgettext("table header", "Car"))}</th><th class=num>{e(pgettext("table header", "First reg."))}</th><th class=num>{e(pgettext("table header", "Km"))}</th>
+<th>{e(pgettext("table header", "Car"))}</th><th class=num>{e(pgettext("table header", "First reg."))}</th><th class=num>{e(pgettext("table header", "Sold"))}</th><th class=num>{e(pgettext("table header", "Km"))}</th>
 <th>{e(pgettext("table header", "Defect"))}</th><th class=num>{e(pgettext("table header", "Repair"))}</th><th class=num>{e(pgettext("table header", "Resale"))}</th>
 <th>{e(pgettext("table header", "Description"))}</th><th>{e(pgettext("table header", "Issue"))}</th></tr></thead>
 <tbody>{''.join(report_rows)}</tbody></table></div>
@@ -268,8 +272,12 @@ def render_rules(page, base):
         "model": _("Model name, without engine or trim. Required."),
         "max_km": _("Kilometres reached when you sold or stopped using the car. "
                     "Required."),
-        "first_registration": _("Year, or year and month, of first registration, for "
-                                "example 2012-05. Required."),
+        "date_first_registration": _(
+            "Year of first registration (2017) or full date in "
+            "year-month-day order (2017-05-23). Required."),
+        "date_sold": _(
+            "Year in which you sold or scrapped the car (2026) or full date in "
+            "year-month-day order (2026-03-14). Required."),
         "description": _("What happened: symptoms, diagnosis, engine, gearbox. You can "
                          "write in your own language. Required."),
         "defect": _("Short name of the defect that made you sell or scrap the car. "
@@ -290,8 +298,8 @@ def render_rules(page, base):
                 "(VIN), your name, address, phone number or e-mail address. Do not "
                 "upload photos of registration documents. An automated check warns "
                 "about licence plates and VINs."))}</strong></p>
-<p>{e(_("Give the first registration as a year or a year and month (for example "
-        "2012-05), never the exact day."))}</p>
+<p>{e(_("Write dates in year-month-day order, for example 2017-05-23, to avoid "
+        "confusion between European and American date formats."))}</p>
 <h2>{e(_("Licence"))}</h2>
 <p>{e(_("By submitting, you release your report under the Creative Commons "
         "Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0). Anyone may copy, adapt and "

@@ -19,7 +19,7 @@ Not translated:
 
 - User reports. A description stays in the language it was written in. Machine
   translation is out of scope.
-- Data field names (`brand`, `max_km`, `first_registration`...) and slugs. They are
+- Data field names (`brand`, `max_km`, `date_first_registration`...) and slugs. They are
   identifiers, identical in all languages, including in the YAML block of the forms.
 - Brand and model names.
 - The documents in `docs/`, which are written for maintainers, in English.
@@ -153,6 +153,7 @@ unchanged. The values below are Babel's output (checked with Babel 2.x):
 | --- | --- | --- | --- | --- | --- |
 | Mileage | `format_decimal` + " km" | 230,000 km | 230.000 km | 230 000 km | 230.000 km |
 | Price | `format_currency`, locale pattern without decimals | €2,300 | 2.300 € | 2 300 € | 2.300 € |
+| First registration `2017-05-23` | `format_date(..., "medium")` | 23 May 2017 | 23.05.2017 | 23 mai 2017 | 23 mag 2017 |
 | First registration `2012-05` | `format_date(..., "MMM y")` | May 2012 | Mai 2012 | mai 2012 | mag 2012 |
 | Submission date | `format_date(..., "medium")` | 4 Dec 2026 | 04.12.2026 | 4 déc. 2026 | 4 dic 2026 |
 
@@ -160,7 +161,7 @@ unchanged. The values below are Babel's output (checked with Babel 2.x):
   build removes `.00` from the locale's currency pattern.
 - English uses the `en_GB` locale for dates (`4 Dec 2026`), which is closer to the
   European audience than US English (`Dec 4, 2026`).
-- A first registration stored as a year only (`2012`) is shown as the year.
+- A date field stored as a year only (`2012`) is shown as the year.
 
 ## Terminology
 
@@ -212,7 +213,7 @@ issue forms have no translation mechanism, so there would be one form per langua
   `car-report` issues across all languages.
 - The YAML block keeps the English field names. Only the comments and the example
   text in it are translated. The example uses the local date format in a comment,
-  for example `# first_registration: 2012-05   (Mai 2012)`.
+  for example `# date_first_registration: 2017-05-23   (year-month-day)`.
 - Section labels ("Cars", "Licence and privacy") are translated.
   `scripts/check_issue.py` maps the labels of all languages back to the same
   sections, using the `.po` files.

@@ -52,7 +52,7 @@ such groups visible.
 | Field | Type | Example | Why it helps | Burden | Privacy |
 |---|---|---|---|---|---|
 | `generation` | string | `III` or `X82` | Groups cars by platform | low | low |
-| `first_registration` | `YYYY` or `YYYY-MM` | `2016-03` | Build period; age at failure. **Required since v1** | low | low |
+| `date_first_registration` | `YYYY` or `YYYY-MM-DD` | `2016-03-14` | Build period; age at failure. **Required since v1** | low | low |
 | `build_month` | string `YYYY-MM` | `2015-06` | Needed for dated recalls like the R9M block; optional | medium | low |
 | `engine_code` | string | `R9M` | Best single predictor of engine reliability | medium | low |
 | `displacement_cc` | integer | `1598` | Fallback when the code is unknown | low | low |
@@ -120,7 +120,7 @@ A "major failure" for the index can be defined as an event with
 | Field | Type | Example | Why it helps | Burden | Privacy |
 |---|---|---|---|---|---|
 | `outcome` | enum | `sold_due_to_defect` | See below; defines censoring | low | low |
-| `outcome_year` | integer | `2024` | Time of sale or scrapping; coarse on purpose | low | low |
+| `date_sold` | `YYYY` or `YYYY-MM-DD` | `2024` | Time of sale or scrapping. **Required since v1** | low | low |
 
 Values of `outcome`: `still_owned`, `sold_no_major_defect`, `sold_due_to_defect`,
 `scrapped_due_to_defect`, `scrapped_other`, `accident_write_off`, `stolen`. Cars that
@@ -183,7 +183,8 @@ with no major defect is recorded (a censored observation).
 - brand: Ford
   model: Tourneo Connect
   max_km: 230000
-  first_registration: 2017
+  date_first_registration: 2017
+  date_sold: 2026
   defect: Leaking injectors
   description: Sold because the repair quote was higher than the resale price.
   resale_price_eur: 2300
@@ -192,7 +193,6 @@ with no major defect is recorded (a censored observation).
   engine_code: unknown
   fuel: diesel
   outcome: sold_due_to_defect
-  outcome_year: 2026
   events:
     - component: injectors
       km: 230000
@@ -207,7 +207,7 @@ with no major defect is recorded (a censored observation).
   model: Sample Estate
   max_km: 140000
   description: Fictitious record. Still owned, only wear items replaced.
-  first_registration: 2018
+  date_first_registration: 2018
   engine_code: unknown
   fuel: petrol
   gearbox_type: manual
@@ -227,7 +227,8 @@ with no major defect is recorded (a censored observation).
 
 For the second entry, `max_km: 140000` is read as "observed without major failure up
 to 140,000 km". Since `defect` became optional in v1, such a car is recorded simply by
-leaving `defect` out.
+leaving `defect` out. A car that is still owned cannot be reported in v1, because
+`date_sold` is required; v2 would make it optional when `outcome` is `still_owned`.
 
 ## Priorities
 
@@ -235,7 +236,7 @@ Fields to add first, ordered by value for effort:
 
 1. `outcome` (including `still_owned`). It turns v1 from a list of failures into data
    that can express censoring. Low burden.
-2. `first_registration` (done: required in v1). It gives age, and the build period
+2. `date_first_registration` (done: required in v1). It gives age, and the build period
    that separates good and bad batches.
 3. `engine_code` (accept `unknown`). The strongest single grouping variable. Medium
    burden, mitigated by a help text.
