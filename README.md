@@ -36,6 +36,9 @@ for 2,300 EUR because of leaking injectors that would have cost 3,000 EUR to rep
 - [Data points for a reliability index (proposal)](docs/reliability_data_points.md)
 - [Website user interface](docs/website_user_interface.md)
 - [Website internationalisation](docs/website_internationalisation.md)
+- [Licence](docs/licence.md)
+- [Sources of car reliability data](docs/sources_of_car_reliability_data.md)
+- [Disseminate in car forums (plan)](docs/diseminate_in_forums.md)
 
 ## For maintainers
 
