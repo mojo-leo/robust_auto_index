@@ -52,7 +52,7 @@ such groups visible.
 | Field | Type | Example | Why it helps | Burden | Privacy |
 |---|---|---|---|---|---|
 | `generation` | string | `III` or `X82` | Groups cars by platform | low | low |
-| `first_registration_year` | integer | `2016` | Build period; age at failure | low | low |
+| `first_registration` | `YYYY` or `YYYY-MM` | `2016-03` | Build period; age at failure. **Required since v1** | low | low |
 | `build_month` | string `YYYY-MM` | `2015-06` | Needed for dated recalls like the R9M block; optional | medium | low |
 | `engine_code` | string | `R9M` | Best single predictor of engine reliability | medium | low |
 | `displacement_cc` | integer | `1598` | Fallback when the code is unknown | low | low |
@@ -183,6 +183,7 @@ with no major defect is recorded (a censored observation).
 - brand: Ford
   model: Tourneo Connect
   max_km: 230000
+  first_registration: FORD_FIRST_REGISTRATION
   defect: Leaking injectors
   description: Sold because the repair quote was higher than the resale price.
   resale_price_eur: 2300
@@ -205,9 +206,8 @@ with no major defect is recorded (a censored observation).
 - brand: Example
   model: Sample Estate
   max_km: 140000
-  defect: none
   description: Fictitious record. Still owned, only wear items replaced.
-  first_registration_year: 2018
+  first_registration: 2018
   engine_code: unknown
   fuel: petrol
   gearbox_type: manual
@@ -226,8 +226,8 @@ with no major defect is recorded (a censored observation).
 ```
 
 For the second entry, `max_km: 140000` is read as "observed without major failure up
-to 140,000 km". The `defect` field would need a documented value for "none" (see the
-priority list). Note that v1 requires `defect`, so v2 must relax this or define `none`.
+to 140,000 km". Since `defect` became optional in v1, such a car is recorded simply by
+leaving `defect` out.
 
 ## Priorities
 
@@ -235,8 +235,8 @@ Fields to add first, ordered by value for effort:
 
 1. `outcome` (including `still_owned`). It turns v1 from a list of failures into data
    that can express censoring. Low burden.
-2. `first_registration_year`. It gives age, and the build period that separates good
-   and bad batches. Low burden.
+2. `first_registration` (done: required in v1). It gives age, and the build period
+   that separates good and bad batches.
 3. `engine_code` (accept `unknown`). The strongest single grouping variable. Medium
    burden, mitigated by a help text.
 4. `fuel` and `gearbox_type`. Cheap, and they split models into meaningful groups.
@@ -245,7 +245,7 @@ Fields to add first, ordered by value for effort:
    in v1, then allow several.
 6. `service_history`. One question, and it helps separate neglect from design faults.
 7. `usage_profile` and `km_per_year_band`. Low burden, useful context for wear.
-8. A documented value for "no defect" in `defect`, so healthy cars can be submitted.
+8. Healthy cars: done in v1, `defect` is optional.
 
 Leave out for now:
 

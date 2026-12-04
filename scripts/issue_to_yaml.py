@@ -6,7 +6,8 @@ Usage:
 
 Each car is appended at the end of autos/<brand>/<model>/<brand>_<model>.yaml. Running
 the script again after the submitter edited the issue only appends the new cars: a car
-already present with the same issue, brand, model, max_km and defect is skipped.
+already present with the same issue, brand, model, max_km, first_registration and
+defect is skipped.
 Review the result (and run privacy_check.py and validate_data.py) before committing.
 """
 
@@ -20,7 +21,7 @@ from check_issue import parse_cars
 from common import load_file, model_path
 from privacy_check import find_personal_data
 
-KEY = ["issue", "brand", "model", "max_km", "defect"]
+KEY = ["issue", "brand", "model", "max_km", "first_registration", "defect"]
 
 
 class _BlockDumper(yaml.SafeDumper):
@@ -48,7 +49,8 @@ def already_present(entry, path):
     Returns
     -------
     bool
-        True if an entry with the same issue, brand, model, max_km and defect exists.
+        True if an entry with the same issue, brand, model, max_km,
+        first_registration and defect exists.
     """
     if not path.exists():
         return False

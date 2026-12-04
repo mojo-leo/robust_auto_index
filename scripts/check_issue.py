@@ -17,7 +17,7 @@ from common import slugify
 from validate_data import check_entry
 
 MAX_CARS = 3
-FIELDS = ["brand", "model", "max_km", "defect", "description",
+FIELDS = ["brand", "model", "max_km", "first_registration", "defect", "description",
           "resale_price_eur", "repair_price_eur"]
 NUMBERS = ["max_km", "resale_price_eur", "repair_price_eur"]
 TEMPLATE_DESCRIPTION = "What happened, symptoms, diagnosis."
@@ -75,6 +75,36 @@ def to_int(value):
     return None
 
 
+def to_first_registration(value):
+    """Normalise a first registration written by a person to YYYY or YYYY-MM.
+
+    Parameters
+    ----------
+    value : int, str or datetime.date
+        Raw value, for example 2018, "2018-05", "05/2018" or "05.2018".
+
+    Returns
+    -------
+    int, str or datetime.date
+        2018, "2018-05", or the value unchanged when it cannot be normalised (the
+        validation then reports it).
+
+    Example
+    -------
+    >>> to_first_registration("05.2018")
+    '2018-05'
+    """
+    if isinstance(value, str):
+        text = value.strip()
+        match = re.fullmatch(r"(\d{1,2})\s*[./-]\s*(\d{4})", text)
+        if match:
+            return f"{match.group(2)}-{int(match.group(1)):02d}"
+        if re.fullmatch(r"\d{4}", text):
+            return int(text)
+        return text
+    return value
+
+
 def parse_cars(body):
     """Extract and normalise the cars of an issue.
 
@@ -97,7 +127,9 @@ def parse_cars(body):
     text = sections.get("Cars", "")
     text = re.sub(r"^```\w*\s*$", "", text, flags=re.MULTILINE)
     try:
-        data = yaml.safe_load(text)
+        # BaseLoader keeps every value as text, so that "05.2018" is not read as
+        # the number 5.2018; numbers and dates are converted below.
+        data = yaml.load(text, Loader=yaml.BaseLoader)
     except yaml.YAMLError as e:
         mark = getattr(e, "problem_mark", None)
         where = f" near line {mark.line + 1}" if mark else ""
@@ -127,6 +159,8 @@ def parse_cars(body):
                     problems.append(f"Car {i}: '{key}' must be a number, got {value!r}.")
                     continue
                 value = number
+            elif key == "first_registration":
+                value = to_first_registration(value)
             elif isinstance(value, str):
                 value = value.strip()
             else:

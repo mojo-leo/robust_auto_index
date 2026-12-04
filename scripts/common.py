@@ -9,8 +9,9 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AUTOS = ROOT / "autos"
-REQUIRED = ["brand", "model", "max_km", "defect", "description"]
-OPTIONAL = ["resale_price_eur", "repair_price_eur", "submitted", "issue"]
+REQUIRED = ["brand", "model", "max_km", "first_registration", "description"]
+OPTIONAL = ["defect", "resale_price_eur", "repair_price_eur", "submitted", "issue"]
+FIRST_REGISTRATION_MIN_YEAR = 1900
 INTEGER_FIELDS = ["max_km", "resale_price_eur", "repair_price_eur", "issue"]
 
 

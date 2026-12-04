@@ -160,7 +160,7 @@ Italian carta di circolazione.
 | Gearbox type | 6-speed manual, DSG | Not on the document | Safe | Type-level |
 | Type-approval number | e2*2007/46*0123 | K | Safe | Identifies the type, not the car |
 | HSN / TSN key numbers | 3004 / BEJ | 2.1 / 2.2 | Safe | Identify the model variant, shared by thousands |
-| First registration | 2019 or 2019-05 | B | Safe in coarse form | Year or year+month is fine; the exact day is not |
+| First registration | 2019 or 2019-05 | B | Safe in coarse form | Required field `first_registration`: year or year+month; an exact day is refused by the checks |
 | Mileage | 120000 or about 120,000 | Odometer | Safe in coarse form | Fine alone; exact km plus exact date can single out a car |
 | Colour | Blue | Field R (not present on every document) | Safe in coarse form | Fine alone; not together with rare options and a place |
 | Optional equipment | Towbar | Order confirmation | Safe in coarse form | Fine alone; a rare combination can identify |

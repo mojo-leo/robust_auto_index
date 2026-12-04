@@ -64,8 +64,9 @@ shown only from 3 reports on, and always next to the count.
 | Column | Content |
 | --- | --- |
 | Car | `brand` and `model` |
+| First reg. | `first_registration` |
 | Km | `max_km`, with thousands separators |
-| Defect | `defect` |
+| Defect | `defect`, or `–` when the car had no defect |
 | Repair | `repair_price_eur`, or `–` |
 | Resale | `resale_price_eur`, or `–` |
 | Description | `description`, HTML-escaped, line breaks kept |

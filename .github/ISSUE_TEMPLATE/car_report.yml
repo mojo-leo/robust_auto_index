@@ -20,9 +20,11 @@ body:
     attributes:
       label: Cars
       description: >-
-        Fill in the fields after the colons. To report a second or third car, copy the
-        block that starts with "- brand:" and paste it below (maximum 3 cars). Delete
-        the optional price lines if you don't know them. Fields are described in the
+        Fill in the fields after the colons. Required: brand, model, max_km (km
+        reached), first_registration (year, or year-month such as 2012-05, not the
+        day) and description. Optional: defect and the two prices; delete those lines
+        if unknown. To report a second or third car, copy the block that starts with
+        "- brand:" and paste it below (maximum 3 cars). Fields are described in the
         [data specification](https://github.com/mojo-leo/robust_auto_index/blob/main/docs/data_specification_yaml_files.md).
       render: yaml
       value: |
@@ -30,6 +32,7 @@ body:
         # - brand: Ford
         #   model: Tourneo Connect
         #   max_km: 230000
+        #   first_registration: 2012-05
         #   defect: Leaking injectors
         #   description: Sold because the injectors leaked. Repair quoted at 3,000 EUR.
         #   resale_price_eur: 2300
@@ -38,6 +41,7 @@ body:
         - brand:
           model:
           max_km:
+          first_registration:
           defect:
           description: >-
             What happened, symptoms, diagnosis. Engine and year of first registration

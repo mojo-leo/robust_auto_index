@@ -5,10 +5,46 @@ Exit code 1 if any error is found.
 """
 
 import datetime
+import re
 import sys
 
-from common import (AUTOS, INTEGER_FIELDS, REQUIRED, load_file, model_files,
-                    slugify)
+from common import (AUTOS, FIRST_REGISTRATION_MIN_YEAR, INTEGER_FIELDS, REQUIRED,
+                    load_file, model_files, slugify)
+
+
+def check_first_registration(value):
+    """Check the first registration: a year or a year and month, never a full date.
+
+    Parameters
+    ----------
+    value : int or str or datetime.date
+        Value of the first_registration field.
+
+    Returns
+    -------
+    str or None
+        Error message, or None if the value is valid.
+
+    Example
+    -------
+    >>> check_first_registration("2018-05") is None
+    True
+    """
+    this_year = datetime.date.today().year
+    full_date = r"\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./]\d{1,2}[./]\d{4}"
+    if isinstance(value, datetime.date) or (
+            isinstance(value, str) and re.fullmatch(full_date, value.strip())):
+        return ("'first_registration' must be a year (2018) or year and month "
+                "(2018-05), not an exact date: the day can identify a car")
+    if isinstance(value, int) and not isinstance(value, bool):
+        year = value
+    elif isinstance(value, str) and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", value):
+        year = int(value[:4])
+    else:
+        return f"'first_registration' must be YYYY or YYYY-MM, got {value!r}"
+    if not FIRST_REGISTRATION_MIN_YEAR <= year <= this_year:
+        return f"'first_registration' year out of range: {year}"
+    return None
 
 
 def check_entry(entry, brand_dir, model_dir):
@@ -31,6 +67,10 @@ def check_entry(entry, brand_dir, model_dir):
     if not isinstance(entry, dict):
         return ["entry is not a mapping"]
     errors = [f"missing required field '{k}'" for k in REQUIRED if k not in entry]
+    if "first_registration" in entry:
+        error = check_first_registration(entry["first_registration"])
+        if error:
+            errors.append(error)
     for key in ["brand", "model", "defect", "description"]:
         if key in entry and not (isinstance(entry[key], str) and entry[key].strip()):
             errors.append(f"'{key}' must be a non-empty string")

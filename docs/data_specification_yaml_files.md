@@ -3,9 +3,10 @@
 ## Purpose
 
 This document specifies the YAML files that hold the reports of the Robust Auto Index.
-Each report describes one car that its owner stopped using because of a defect. The
-files are the single source of truth: the GitHub Pages site, the validation scripts and
-any reliability index are all computed from them.
+Each report describes one car: how far it went with its owner, and, if there was one,
+the defect that made the owner sell or scrap it. The files are the single source of
+truth: the GitHub Pages site, the validation scripts and any reliability index are all
+computed from them.
 
 The key words MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -55,8 +56,9 @@ made in a separate commit.
 | `brand` | string | yes | Display name. After slugging, it MUST equal the brand directory. | `Ford` |
 | `model` | string | yes | Display name. After slugging, it MUST equal the model directory. | `Tourneo Connect` |
 | `max_km` | integer | yes | Odometer reading when the owner stopped using or sold the car. 0 < value < 2,000,000. | `230000` |
-| `defect` | string | yes | Short name of the defect that made the owner sell or scrap the car. Not empty. | `Leaking injectors` |
+| `first_registration` | integer or string | yes | Year (`YYYY`) or year and month (`YYYY-MM`) of first registration. Never the exact day, which can identify a car (see [privacy_issues.md](privacy_issues.md)). Year between 1900 and the current year. | `2012-05` |
 | `description` | string | yes | Free-form text, may span several lines. Not empty. No personal data. | see example |
+| `defect` | string | no | Short name of the defect that made the owner sell or scrap the car. Omit it when the car had no such defect. Not empty when present. | `Leaking injectors` |
 | `resale_price_eur` | integer | no | Price obtained when selling, in EUR. Value >= 0. | `2300` |
 | `repair_price_eur` | integer | no | Quoted or estimated repair cost, in EUR. Value >= 0. | `3000` |
 | `submitted` | date | no | ISO 8601 date (`YYYY-MM-DD`) on which the report was added. | `2026-12-04` |
@@ -65,6 +67,11 @@ made in a separate commit.
 Notes:
 
 - Numbers are written without thousands separators, units or quotes.
+- `first_registration` is written unquoted: `2012` or `2012-05`. In the issue form,
+  `05.2012` and `5/2012` are also accepted and converted to `2012-05`.
+- A report without `defect` is valid: it says that the car reached `max_km` without a
+  defect that ended ownership. This matters for a reliability index (see
+  [reliability_data_points.md](reliability_data_points.md)).
 - Prices are in EUR. For another currency, convert to EUR and state the original amount
   and the exchange rate in `description`.
 - Omit an optional field when the value is unknown. Do not write `null`, `0` or `n/a`.
@@ -81,6 +88,7 @@ MUST NOT be committed to `autos/`.
 - brand: Ford
   model: Tourneo Connect
   max_km: 230000
+  first_registration: FORD_FIRST_REGISTRATION
   defect: Leaking injectors
   description: >-
     Sold the car because the injectors were leaking. The repair was quoted at
@@ -94,6 +102,7 @@ MUST NOT be committed to `autos/`.
 - brand: Ford
   model: Tourneo Connect
   max_km: 145000
+  first_registration: 2016
   defect: Worn dual-mass flywheel
   description: >-
     Clutch judder and noise at idle. The garage said the flywheel had to be replaced.
@@ -124,8 +133,9 @@ workflow `issue_format_check.yml` comments and adds the label `needs-fix` when t
 issue cannot be converted. `scripts/issue_to_yaml.py` then converts the cars and
 appends each one to its model file, creating the directory and file if the model is
 new. Running it again after an edit appends only the new cars: a car with the same
-`issue`, `brand`, `model`, `max_km` and `defect` is skipped. The maintainer reviews the
-result and the warnings of `privacy_check.py` before committing.
+`issue`, `brand`, `model`, `max_km`, `first_registration` and `defect` is skipped.
+The maintainer reviews the result and the warnings of `privacy_check.py` before
+committing.
 
 ## Validation rules
 
@@ -136,6 +146,8 @@ result and the warnings of `privacy_check.py` before committing.
 - a field has the wrong type (for example `max_km: "230 000"` or a float);
 - `max_km` is not in the range 0 < value < 2,000,000;
 - a price is negative or not an integer;
+- `first_registration` is not `YYYY` or `YYYY-MM`, is an exact date, or its year is
+  before 1900 or in the future;
 - `submitted` is not a valid ISO date;
 - `brand` or `model` does not match the directory after slugging;
 - the file name is not `<brand>_<model>.yaml` for its directory.
@@ -153,7 +165,7 @@ This document describes schema version 1. Files do not carry a version number. V
 1 is defined by the fields above.
 
 A later version may add optional fields, for example `engine_code`, `fuel`,
-`first_registration_year` or `country`. Candidates are explored in
+`gearbox` or `country`. Candidates are explored in
 [reliability_data_points.md](reliability_data_points.md). The rules for such changes
 are:
 

@@ -96,7 +96,8 @@ def render(reports):
                  if r.get("issue") else "")
         report_rows.append(
             f"<tr><td>{e(r['brand'])} {e(r['model'])}</td>"
-            f"<td class=num>{fmt(r['max_km'], ' km')}</td><td>{e(r['defect'])}</td>"
+            f"<td class=num>{e(str(r['first_registration']))}</td>"
+            f"<td class=num>{fmt(r['max_km'], ' km')}</td><td>{e(r.get('defect', '–'))}</td>"
             f"<td class=num>{fmt(r.get('repair_price_eur'), ' €')}</td>"
             f"<td class=num>{fmt(r.get('resale_price_eur'), ' €')}</td>"
             f"<td>{e(r['description'])}</td><td>{issue}</td></tr>")
@@ -106,8 +107,8 @@ def render(reports):
 <title>Robust Auto Index</title><style>{CSS}</style></head>
 <body><main>
 <h1>Robust Auto Index</h1>
-<p class="lead">Car owners report the defect that made them sell or scrap their car,
-and at what mileage. {len(reports)} reports on {len(models)} models so far.
+<p class="lead">Car owners report how far their car went and the defect that made them
+sell or scrap it. {len(reports)} reports on {len(models)} models so far.
 Small numbers: read individual reports, not averages.</p>
 <p><a class="button" href="{FORM_URL}">Submit a report</a>
 &nbsp; <a href="{REPO_URL}/blob/main/docs/privacy_issues.md">Privacy rules</a>
@@ -117,7 +118,8 @@ Small numbers: read individual reports, not averages.</p>
 <th class=num>Reports</th><th class=num>Median km</th><th>Source</th></tr></thead>
 <tbody>{''.join(model_rows)}</tbody></table></div>
 <h2>All reports</h2>
-<div class="table-wrap"><table><thead><tr><th>Car</th><th class=num>Km</th>
+<div class="table-wrap"><table><thead><tr><th>Car</th><th class=num>First reg.</th>
+<th class=num>Km</th>
 <th>Defect</th><th class=num>Repair</th><th class=num>Resale</th><th>Description</th>
 <th>Issue</th></tr></thead><tbody>{''.join(report_rows)}</tbody></table></div>
 <footer>Data released under
