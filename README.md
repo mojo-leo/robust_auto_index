@@ -65,4 +65,8 @@ every push to `main`. In the repository settings, set Pages > Source to
 
 ## Licence
 
-Data: CC BY-SA 4.0, see [LICENSE.md](LICENSE.md).
+- Software (`scripts/`, `.github/`): MIT, see [LICENSE](LICENSE).
+- Data (`autos/`) and documentation (`docs/`): CC BY-SA 4.0, see
+  [autos/LICENSE.md](autos/LICENSE.md).
+
+Why two licences: [docs/licence.md](docs/licence.md).

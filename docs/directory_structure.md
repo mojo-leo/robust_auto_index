@@ -8,8 +8,9 @@ for the `autos/` directory, which holds the user-submitted reliability data.
 ```
 robust_auto_index/
   README.md
-  LICENSE.md
+  LICENSE
   autos/
+    LICENSE.md
     brand/
       model/
         brand_model.yaml
@@ -19,8 +20,8 @@ robust_auto_index/
     python scripts_to_prepare_data.py
 ```
 
-The data is released under CC BY-SA 4.0. The licence of the code in `scripts/` has not
-been decided yet; until then `LICENSE.md` releases it under CC BY-SA 4.0 too.
+The data is released under CC BY-SA 4.0 (`autos/LICENSE.md`) and the code under the MIT
+licence (`LICENSE`). See `docs/licence.md`.
 
 ## The autos directory
 
