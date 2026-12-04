@@ -120,7 +120,7 @@ A "major failure" for the index can be defined as an event with
 | Field | Type | Example | Why it helps | Burden | Privacy |
 |---|---|---|---|---|---|
 | `outcome` | enum | `sold_due_to_defect` | See below; defines censoring | low | low |
-| `date_sold` | integer | `2024` | Time of sale or scrapping. **Required since v1** | low | low |
+| `date_sold` | `YYYY` or `YYYY-MM-DD` | `2024` | Time of sale or scrapping. **Required since v1** | low | low |
 
 Values of `outcome`: `still_owned`, `sold_no_major_defect`, `sold_due_to_defect`,
 `scrapped_due_to_defect`, `scrapped_other`, `accident_write_off`, `stolen`. Cars that

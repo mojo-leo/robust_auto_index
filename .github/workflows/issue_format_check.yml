@@ -44,8 +44,8 @@ jobs:
             cat problems.txt
             echo
             echo "An issue can contain up to 3 cars. Each car needs brand, model,"
-            echo "max_km, date_first_registration (year, or date as year-month-day:"
-            echo "2017-05-23), date_sold and description."
+            echo "max_km, date_first_registration, date_sold and description. Write"
+            echo "each date as a year (2017) or as year-month-day (2017-05-23)."
           } > comment.md
           gh label create needs-fix --color D93F0B --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
           gh issue edit "$NUMBER" --add-label needs-fix --repo "$GITHUB_REPOSITORY"

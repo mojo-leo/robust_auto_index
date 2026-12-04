@@ -94,8 +94,8 @@ class Page:
         return format_currency(value, "EUR", format=self.currency_pattern,
                                locale=self.locale, currency_digits=False)
 
-    def registration(self, value):
-        """Format a first registration (2012, "2012-05" or "2012-05-23")."""
+    def date(self, value):
+        """Format a date field (2012, "2012-05" or "2012-05-23")."""
         if isinstance(value, str) and len(value) == 10:
             day = datetime.date.fromisoformat(value)
             return format_date(day, "medium", locale=self.locale)
@@ -204,8 +204,8 @@ def render_home(page, reports, base):
                     if r.get("language") else "")
         report_rows.append(
             f"<tr><td>{e(r['brand'])} {e(r['model'])}</td>"
-            f"<td class=num>{e(page.registration(r['date_first_registration']))}</td>"
-            f"<td class=num>{r['date_sold']}</td>"
+            f"<td class=num>{e(page.date(r['date_first_registration']))}</td>"
+            f"<td class=num>{e(page.date(r['date_sold']))}</td>"
             f"<td class=num>{page.km(r['max_km'])}</td>"
             f"<td>{e(r.get('defect', '–'))}</td>"
             f"<td class=num>{page.eur(r.get('repair_price_eur'))}</td>"
@@ -275,8 +275,9 @@ def render_rules(page, base):
         "date_first_registration": _(
             "Year of first registration (2017) or full date in "
             "year-month-day order (2017-05-23). Required."),
-        "date_sold": _("Year in which you sold or scrapped the car, for example 2026. "
-                       "Required."),
+        "date_sold": _(
+            "Year in which you sold or scrapped the car (2026) or full date in "
+            "year-month-day order (2026-03-14). Required."),
         "description": _("What happened: symptoms, diagnosis, engine, gearbox. You can "
                          "write in your own language. Required."),
         "defect": _("Short name of the defect that made you sell or scrap the car. "

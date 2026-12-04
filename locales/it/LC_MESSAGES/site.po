@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: robust_auto_index VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 12:21+0100\n"
+"POT-Creation-Date: 2026-12-04 12:40+0100\n"
 "PO-Revision-Date: 2026-12-04 12:03+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -266,8 +266,12 @@ msgstr ""
 "confusione tra il formato europeo e quello americano."
 
 #: scripts/build_site.py
-msgid "Year in which you sold or scrapped the car, for example 2026. Required."
-msgstr "Anno in cui hai venduto o rottamato l'auto, per esempio 2026. Obbligatorio."
+msgid ""
+"Year in which you sold or scrapped the car (2026) or full date in year-month-day "
+"order (2026-03-14). Required."
+msgstr ""
+"Anno in cui hai venduto o rottamato l'auto (2026) oppure data completa nell'ordine "
+"anno-mese-giorno (2026-03-14). Obbligatorio."
 
 #: scripts/build_site.py
 msgid ""
@@ -295,4 +299,3 @@ msgid "{count} report"
 msgid_plural "{count} reports"
 msgstr[0] "{count} testimonianza"
 msgstr[1] "{count} testimonianze"
-

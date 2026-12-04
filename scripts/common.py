@@ -18,9 +18,11 @@ LANGUAGES = ["en", "de", "fr", "it"]
 LANGUAGE_NAMES = {"en": "English", "de": "Deutsch", "fr": "Français", "it": "Italiano"}
 # Babel locale used for number and date formatting.
 FORMAT_LOCALES = {"en": "en_GB", "de": "de_DE", "fr": "fr_FR", "it": "it_IT"}
-FIRST_REGISTRATION_MIN_YEAR = 1900
-INTEGER_FIELDS = ["max_km", "date_sold", "resale_price_eur", "repair_price_eur",
-                  "issue"]
+MIN_YEAR = 1900
+# Each date field holds a year (2017), a year and month ("2017-05") or a date
+# (2017-05-23).
+DATE_FIELDS = ["date_first_registration", "date_sold"]
+INTEGER_FIELDS = ["max_km", "resale_price_eur", "repair_price_eur", "issue"]
 
 
 def slugify(name):

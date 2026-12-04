@@ -161,7 +161,7 @@ unchanged. The values below are Babel's output (checked with Babel 2.x):
   build removes `.00` from the locale's currency pattern.
 - English uses the `en_GB` locale for dates (`4 Dec 2026`), which is closer to the
   European audience than US English (`Dec 4, 2026`).
-- A first registration stored as a year only (`2012`) is shown as the year.
+- A date field stored as a year only (`2012`) is shown as the year.
 
 ## Terminology
 

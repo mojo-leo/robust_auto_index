@@ -21,9 +21,9 @@ body:
       label: Cars
       description: |-
         Fill in the fields after the colons. Required: brand, model, max_km (km
-        reached), date_first_registration, date_sold and description. Write
-        date_first_registration as a year (2017) or as a date in year-month-day order
-        (2017-05-23), to avoid confusion between European and American formats.
+        reached), date_first_registration, date_sold and description. Write each
+        date as a year (2017) or as a date in year-month-day order (2017-05-23), to
+        avoid confusion between European and American formats.
         Optional: defect and the two prices; delete those lines if unknown. To report
         a second or third car, copy the block that starts with "- brand:" and paste it
         below (maximum 3 cars). Fields are described in the

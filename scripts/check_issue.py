@@ -14,13 +14,13 @@ import sys
 
 import yaml
 
-from common import slugify
+from common import DATE_FIELDS, slugify
 from validate_data import check_entry
 
 MAX_CARS = 3
 FIELDS = ["brand", "model", "max_km", "date_first_registration", "date_sold", "defect",
           "description", "resale_price_eur", "repair_price_eur"]
-NUMBERS = ["max_km", "date_sold", "resale_price_eur", "repair_price_eur"]
+NUMBERS = ["max_km", "resale_price_eur", "repair_price_eur"]
 TEMPLATE_DESCRIPTION = "What happened, symptoms, diagnosis."
 
 
@@ -76,8 +76,8 @@ def to_int(value):
     return None
 
 
-def to_first_registration(value):
-    """Normalise a first registration written by a person.
+def to_date(value):
+    """Normalise a date field (first registration, sale) written by a person.
 
     Accepted: a year (2017), a date in year-month-day order (2017-05-23 or
     20170523) and a year and month (2017-05). Day-month-year and month/day/year
@@ -96,9 +96,9 @@ def to_first_registration(value):
 
     Example
     -------
-    >>> to_first_registration("20170523")
+    >>> to_date("20170523")
     datetime.date(2017, 5, 23)
-    >>> to_first_registration("23.05.2017")
+    >>> to_date("23.05.2017")
     '23.05.2017'
     """
     if not isinstance(value, str):
@@ -173,8 +173,8 @@ def parse_cars(body):
                     problems.append(f"Car {i}: '{key}' must be a number, got {value!r}.")
                     continue
                 value = number
-            elif key == "date_first_registration":
-                value = to_first_registration(value)
+            elif key in DATE_FIELDS:
+                value = to_date(value)
             elif isinstance(value, str):
                 value = value.strip()
             else:

@@ -253,8 +253,10 @@ Fields that are harmless alone can identify a car when combined. A rare model, a
 unusual colour, a small town and an exact date can point to one vehicle that
 neighbours or a garage can recognise. Recommendations:
 
-- The first registration may be an exact date (`2017-05-23`). If your model is rare,
-  give only the year: an exact date and a rare model can single out one car.
+- The first registration and the sale may be exact dates (`2017-05-23`). If your
+  model is rare, give only the years: an exact date and a rare model can single out
+  one car. An exact sale date also helps the buyer recognise the car, so give only
+  the year of the sale unless the exact date matters for the report.
 - Give a region or country, not the town.
 - Round the mileage to the nearest 1,000 km if you wish. Exact odometer values
   are acceptable on their own, but not together with an exact date.
