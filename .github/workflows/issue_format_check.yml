@@ -1,0 +1,62 @@
+name: Issue format check
+
+# Checks that a car report contains 1 to 3 cars with the required fields, so that
+# scripts/issue_to_yaml.py can convert it. Comments and labels the issue otherwise.
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'car-report')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check the cars block
+        id: check
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          if python scripts/check_issue.py --env ISSUE_BODY > problems.txt; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat problems.txt
+      - name: Comment and label
+        if: steps.check.outputs.ok == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "**Format check:** this report cannot be read yet. Please edit the issue:"
+            echo
+            cat problems.txt
+            echo
+            echo "An issue can contain up to 3 cars. Each car needs brand, model, max_km,"
+            echo "defect and description."
+          } > comment.md
+          gh label create needs-fix --color D93F0B --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          gh issue edit "$NUMBER" --add-label needs-fix --repo "$GITHUB_REPOSITORY"
+          gh issue comment "$NUMBER" --body-file comment.md --repo "$GITHUB_REPOSITORY"
+      - name: Remove label when fixed
+        if: >-
+          steps.check.outputs.ok == 'true' &&
+          contains(github.event.issue.labels.*.name, 'needs-fix')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue edit "$NUMBER" --remove-label needs-fix --repo "$GITHUB_REPOSITORY"
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --body "**Format check:** thank you, the report can now be read ($(cat problems.txt))."

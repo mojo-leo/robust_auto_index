@@ -1,0 +1,62 @@
+name: Car report
+description: Report the defect that made you sell or scrap a car (up to 3 cars).
+title: "[Report] <brand> <model>"
+labels: ["car-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing your experience. This issue is **public**.
+
+        **Do not write your licence plate, VIN (chassis number), name, address,
+        phone number or e-mail address**, and do not attach photos of registration
+        documents. An automated check warns about licence plates and VINs.
+        See the [privacy rules](https://github.com/paulrougieux/robust_auto_index/blob/main/docs/privacy_issues.md).
+
+        **One issue per GitHub account per 12 months, with up to 3 cars.** To add a
+        car later, edit this issue and leave a comment so the maintainers notice.
+  - type: textarea
+    id: cars
+    attributes:
+      label: Cars
+      description: >-
+        Fill in the fields after the colons. To report a second or third car, copy the
+        block that starts with "- brand:" and paste it below (maximum 3 cars). Delete
+        the optional price lines if you don't know them. Fields are described in the
+        [data specification](https://github.com/paulrougieux/robust_auto_index/blob/main/docs/data_specification_yaml_files.md).
+      render: yaml
+      value: |
+        # Example (lines starting with # are ignored):
+        # - brand: Ford
+        #   model: Tourneo Connect
+        #   max_km: 230000
+        #   defect: Leaking injectors
+        #   description: Sold because the injectors leaked. Repair quoted at 3,000 EUR.
+        #   resale_price_eur: 2300
+        #   repair_price_eur: 3000
+
+        - brand:
+          model:
+          max_km:
+          defect:
+          description: >-
+            What happened, symptoms, diagnosis. Engine and year of first registration
+            are welcome. No personal data.
+          resale_price_eur:
+          repair_price_eur:
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Licence and privacy
+      options:
+        - label: >-
+            I release this report under the Creative Commons Attribution-ShareAlike
+            4.0 licence (CC BY-SA 4.0). Anyone may copy, adapt and redistribute it,
+            also commercially, with attribution and under the same licence.
+          required: true
+        - label: >-
+            My report contains no licence plate, no VIN and no personal data
+            (name, address, phone, e-mail).
+          required: true

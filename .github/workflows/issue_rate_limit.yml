@@ -1,0 +1,61 @@
+name: Issue rate limit
+
+# One car report per GitHub account per 12 months, to prevent automated submissions.
+# Reports closed by this check or flagged by the privacy check do not count, so that a
+# submitter can open a clean issue after a privacy warning. Maintainers are exempt.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  limit:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'car-report') &&
+      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count earlier reports by the same account
+        id: count
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          SINCE=$(date -u -d '365 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          # REST listing (not the search API) so that very recent issues are included.
+          gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/issues?creator=$AUTHOR&labels=car-report&state=all&since=$SINCE&per_page=100" \
+            --jq ".[] | select(.pull_request | not)
+                      | select(.number != $NUMBER)
+                      | select(.created_at >= \"$SINCE\")
+                      | select(([.labels[].name] | (index(\"limit-reached\") or index(\"privacy-check\"))) | not)
+                      | .number" > earlier.txt
+          echo "Earlier reports in the last 12 months:"; cat earlier.txt
+          echo "previous=$(paste -sd ' ' earlier.txt)" >> "$GITHUB_OUTPUT"
+      - name: Close the issue if the limit is reached
+        if: steps.count.outputs.previous != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          PREVIOUS: ${{ steps.count.outputs.previous }}
+        run: |
+          LINKS=$(for n in $PREVIOUS; do printf '#%s ' "$n"; done)
+          {
+            echo "**Submission limit:** each GitHub account can open one car report issue"
+            echo "per 12 months, to keep automated submissions out. You already opened:"
+            echo "$LINKS"
+            echo
+            echo "You can **edit your earlier issue** and add more cars there: one issue can"
+            echo "contain up to **3 cars**. Copy the block that starts with \`- brand:\` and"
+            echo "paste it below the first car. Then leave a comment on that issue so that the"
+            echo "maintainers see the change."
+            echo
+            echo "If you think this is a mistake, reply here and a maintainer will review it."
+          } > comment.md
+          gh label create limit-reached --color 6E7781 --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          gh issue edit "$NUMBER" --add-label limit-reached --repo "$GITHUB_REPOSITORY"
+          gh issue close "$NUMBER" --reason "not planned" --comment "$(cat comment.md)" --repo "$GITHUB_REPOSITORY"
