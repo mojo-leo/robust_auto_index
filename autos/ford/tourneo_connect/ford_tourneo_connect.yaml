@@ -1,5 +1,6 @@
 - brand: Ford
   model: Tourneo Connect
+  first_registration: 2017
   max_km: 230000
   defect: Leaking injectors
   description: >-
