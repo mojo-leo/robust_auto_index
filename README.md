@@ -5,11 +5,11 @@ their car: which defect made them sell or scrap it, at what mileage, and what th
 repair would have cost. Put together, these reports show which brands, models and
 engines are robust, and which problems come back again and again.
 
-Website: https://paulrougieux.github.io/robust_auto_index/
+Website: https://mojo-leo.github.io/robust_auto_index/
 
 ## Submit a report
 
-Open a [car report issue](https://github.com/paulrougieux/robust_auto_index/issues/new?template=car_report.yml)
+Open a [car report issue](https://github.com/mojo-leo/robust_auto_index/issues/new?template=car_report.yml)
 and fill in the form. You need a GitHub account. You must agree to release your report
 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

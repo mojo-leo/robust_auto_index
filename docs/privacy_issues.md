@@ -38,7 +38,7 @@ redistributed by others remain licensed. Think before you submit.
 Each entry carries an `issue` number. The GitHub issue shows the submitter's GitHub
 username, which is the attribution. Reusers may satisfy the attribution condition by
 crediting "robust_auto_index contributors" and linking to
-<https://github.com/paulrougieux/robust_auto_index>, which lets readers find the
+<https://github.com/mojo-leo/robust_auto_index>, which lets readers find the
 individual issues. Your username is public on the issue, and the issue is public.
 
 ### What the checkbox means

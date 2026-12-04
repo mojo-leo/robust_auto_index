@@ -8,7 +8,7 @@ International licence (CC BY-SA 4.0):
 https://creativecommons.org/licenses/by-sa/4.0/
 
 Attribution: "robust_auto_index contributors",
-https://github.com/paulrougieux/robust_auto_index. Each entry's `issue` field links to
+https://github.com/mojo-leo/robust_auto_index. Each entry's `issue` field links to
 the submission and its author.
 
 ## Code and documentation

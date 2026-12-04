@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Data specification
-    url: https://github.com/paulrougieux/robust_auto_index/blob/main/docs/data_specification_yaml_files.md
+    url: https://github.com/mojo-leo/robust_auto_index/blob/main/docs/data_specification_yaml_files.md
     about: Fields and rules for car reports.
   - name: Privacy rules
-    url: https://github.com/paulrougieux/robust_auto_index/blob/main/docs/privacy_issues.md
+    url: https://github.com/mojo-leo/robust_auto_index/blob/main/docs/privacy_issues.md
     about: What you may and may not share (no licence plates, no VIN).

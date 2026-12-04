@@ -11,7 +11,7 @@ body:
         **Do not write your licence plate, VIN (chassis number), name, address,
         phone number or e-mail address**, and do not attach photos of registration
         documents. An automated check warns about licence plates and VINs.
-        See the [privacy rules](https://github.com/paulrougieux/robust_auto_index/blob/main/docs/privacy_issues.md).
+        See the [privacy rules](https://github.com/mojo-leo/robust_auto_index/blob/main/docs/privacy_issues.md).
 
         **One issue per GitHub account per 12 months, with up to 3 cars.** To add a
         car later, edit this issue and leave a comment so the maintainers notice.
@@ -23,7 +23,7 @@ body:
         Fill in the fields after the colons. To report a second or third car, copy the
         block that starts with "- brand:" and paste it below (maximum 3 cars). Delete
         the optional price lines if you don't know them. Fields are described in the
-        [data specification](https://github.com/paulrougieux/robust_auto_index/blob/main/docs/data_specification_yaml_files.md).
+        [data specification](https://github.com/mojo-leo/robust_auto_index/blob/main/docs/data_specification_yaml_files.md).
       render: yaml
       value: |
         # Example (lines starting with # are ignored):

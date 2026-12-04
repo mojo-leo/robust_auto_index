@@ -8,32 +8,15 @@ for the `autos/` directory, which holds the user-submitted reliability data.
 ```
 robust_auto_index/
   README.md
-  LICENSE.md                     # CC BY-SA 4.0 for data, code licence TBD
-  requirements.txt               # Python dependencies (PyYAML)
+  LICENSE.md
   autos/
-    ford/
-      tourneo_connect/
-        ford_tourneo_connect.yaml
+    brand/
+      model/
+        brand_model.yaml
   docs/
-    data_specification_yaml_files.md
-    directory_structure.md
-    privacy_issues.md
-    reliability_data_points.md
-    website_user_interface.md
+    specification_files.md
   scripts/
-    common.py                    # slugify(), file paths, YAML loading
-    build_site.py                # renders autos/**/*.yaml to _site/ (index.html, reports.json)
-    validate_data.py             # schema checks
-    privacy_check.py             # licence plate / VIN / e-mail / phone warnings
-    check_issue.py               # checks an issue: 1 to 3 cars, required fields
-    issue_to_yaml.py             # converts an issue form body to a YAML entry and appends it
-  .github/
-    ISSUE_TEMPLATE/car_report.yml
-    ISSUE_TEMPLATE/config.yml
-    workflows/pages.yml          # validate + build + deploy GitHub Pages
-    workflows/issue_privacy_check.yml   # comments a warning on issues with personal data
-    workflows/issue_rate_limit.yml      # one report issue per account per 12 months
-    workflows/issue_format_check.yml    # comments when an issue cannot be converted
+    python scripts_to_prepare_data.py
 ```
 
 The data is released under CC BY-SA 4.0. The licence of the code in `scripts/` has not

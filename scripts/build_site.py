@@ -13,7 +13,7 @@ import sys
 
 from common import ROOT, load_file, model_files, to_jsonable
 
-REPO = os.environ.get("GITHUB_REPOSITORY", "paulrougieux/robust_auto_index")
+REPO = os.environ.get("GITHUB_REPOSITORY", "mojo-leo/robust_auto_index")
 REPO_URL = f"https://github.com/{REPO}"
 FORM_URL = f"{REPO_URL}/issues/new?template=car_report.yml"
 
