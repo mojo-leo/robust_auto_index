@@ -2,7 +2,7 @@
 
 Usage:
     gh issue view 12 --json body --jq .body > /tmp/body.md
-    python scripts/issue_to_yaml.py /tmp/body.md --issue 12 [--dry-run]
+    python scripts/issue_to_yaml.py /tmp/body.md --issue 12 [--language de] [--dry-run]
 
 Each car is appended at the end of autos/<brand>/<model>/<brand>_<model>.yaml. Running
 the script again after the submitter edited the issue only appends the new cars: a car
@@ -63,6 +63,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("body_file")
     parser.add_argument("--issue", type=int, required=True)
+    parser.add_argument("--language", help="ISO 639-1 code of the descriptions, e.g. de")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     with open(args.body_file, encoding="utf-8") as f:
@@ -74,6 +75,8 @@ def main():
     today = datetime.date.today()
     for car in cars:
         entry = {**car, "submitted": today, "issue": args.issue}
+        if args.language:
+            entry["language"] = args.language
         path = model_path(entry["brand"], entry["model"])
         if already_present(entry, path):
             print(f"# {path}: car already present, skipped")

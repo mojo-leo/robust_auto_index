@@ -71,6 +71,11 @@ def check_entry(entry, brand_dir, model_dir):
         error = check_first_registration(entry["first_registration"])
         if error:
             errors.append(error)
+    language = entry.get("language")
+    if language is not None and not (isinstance(language, str)
+                                     and re.fullmatch(r"[a-z]{2}", language)):
+        errors.append("'language' must be an ISO 639-1 code such as 'de', "
+                      f"got {language!r}")
     for key in ["brand", "model", "defect", "description"]:
         if key in entry and not (isinstance(entry[key], str) and entry[key].strip()):
             errors.append(f"'{key}' must be a non-empty string")

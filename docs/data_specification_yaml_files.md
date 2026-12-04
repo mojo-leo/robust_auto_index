@@ -62,6 +62,7 @@ made in a separate commit.
 | `resale_price_eur` | integer | no | Price obtained when selling, in EUR. Value >= 0. | `2300` |
 | `repair_price_eur` | integer | no | Quoted or estimated repair cost, in EUR. Value >= 0. | `3000` |
 | `submitted` | date | no | ISO 8601 date (`YYYY-MM-DD`) on which the report was added. | `2026-12-04` |
+| `language` | string | no | ISO 639-1 code (two lowercase letters) of the language of `description` and `defect`. Set by the maintainer with `issue_to_yaml.py --language`. | `de` |
 | `issue` | integer | no | Number of the GitHub issue of the submission. Gives provenance and attribution. Value > 0. | `1` |
 
 Notes:
@@ -148,6 +149,7 @@ committing.
 - a price is negative or not an integer;
 - `first_registration` is not `YYYY` or `YYYY-MM`, is an exact date, or its year is
   before 1900 or in the future;
+- `language` is not two lowercase letters;
 - `submitted` is not a valid ISO date;
 - `brand` or `model` does not match the directory after slugging;
 - the file name is not `<brand>_<model>.yaml` for its directory.
