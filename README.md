@@ -34,6 +34,7 @@ injectors that would have cost 3,000 EUR to repair:
 - [Licence and privacy](docs/privacy_issues.md)
 - [Data points for a reliability index (proposal)](docs/reliability_data_points.md)
 - [Website user interface](docs/website_user_interface.md)
+- [Website internationalisation](docs/website_internationalisation.md)
 
 ## For maintainers
 

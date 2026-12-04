@@ -183,7 +183,7 @@ with no major defect is recorded (a censored observation).
 - brand: Ford
   model: Tourneo Connect
   max_km: 230000
-  first_registration: FORD_FIRST_REGISTRATION
+  first_registration: 2017
   defect: Leaking injectors
   description: Sold because the repair quote was higher than the resale price.
   resale_price_eur: 2300

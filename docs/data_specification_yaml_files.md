@@ -88,7 +88,7 @@ MUST NOT be committed to `autos/`.
 - brand: Ford
   model: Tourneo Connect
   max_km: 230000
-  first_registration: FORD_FIRST_REGISTRATION
+  first_registration: 2017
   defect: Leaking injectors
   description: >-
     Sold the car because the injectors were leaking. The repair was quoted at
